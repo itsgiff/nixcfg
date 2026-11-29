@@ -125,6 +125,11 @@ with the client that loads it. Skills you put there (user, project, linked, or
 `loose` when no client looks there) are listed one by one; copies a client keeps
 for you (installed plugins, marketplace catalogs, Codex plugin caches, Claude
 Desktop's copies of your account's skills and plugins) get one line per plugin.
+A **Context budget** table adds up what each session starts with, for Claude
+Code and Codex: every loaded skill's name and description (Claude Code's
+`--plugin-dir` plugins included) plus `CLAUDE.md` / `AGENTS.md`, as characters
+and estimated tokens, with the five longest descriptions; per-skill numbers go
+to `budget.tsv`.
 
 `skills.tsv` and `files.tsv` carry a content hash per skill and per file, so
 the same hash on both machines means identical. Credential files are never

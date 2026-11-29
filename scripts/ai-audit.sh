@@ -4,11 +4,12 @@
 # deciding what nixcfg should declare: binaries and where they came from,
 # desktop apps, config folders (Claude Code, Codex, Claude Desktop and the
 # rest), instruction files, MCP servers, and every skill found under $HOME
-# with which client loads it. Run it on both machines and compare the two
-# skills.tsv / files.tsv files.
+# with which client loads it, and how much context the loaded skills cost
+# each session. Run it on both machines and compare the two skills.tsv /
+# files.tsv files.
 #
 # Usage: scripts/ai-audit.sh [outdir]   (default: ~/nixcfg-ai-audit-<host>-YYYYmmdd-HHMM)
-# Writes report.md, skills.tsv, files.tsv, plus <outdir>.tgz to attach.
+# Writes report.md, skills.tsv, files.tsv, budget.tsv, plus <outdir>.tgz to attach.
 # Needs: jq. Works with macOS's bash 3.2. Changes nothing.
 # Secrets: auth/credential files are never read; values whose key looks like
 # a token, key, secret, password or auth, and everything under env/headers,
@@ -282,6 +283,49 @@ tail -n +2 "$OUT/skills.tsv" | awk -F'\t' -v c="$COPY" '$3 ~ c { g = $4; if (!su
 say ""
 say "Same content in more than one place on this machine (skills you put there):"
 tail -n +2 "$OUT/skills.tsv" | awk -F'\t' -v c="$COPY" '$3 !~ c {n[$7]++; p[$7]=p[$7] "\n  " $4} END {for (s in n) if (n[s]>1) printf "%s:%s\n", s, p[s]}' | code
+
+# Context budget: every session starts with each loaded skill's name and
+# description, plus the instruction file. Counted from what each client loads:
+# Claude Code's ~/.claude/skills and the --plugin-dir plugins in its wrapper
+# (Home Manager's claude script), Codex's ~/.codex/skills and ~/.agents/skills.
+# SKILL.md paths on stdin -> client, chars (name + full description), name, folder
+budget_rows() {
+  while IFS= read -r f; do
+    n=$(fm "$f" name); d=$(fm "$f" description)
+    printf '%s\t%s\t%s\t%s\n' "$1" "$(( ${#n} + ${#d} ))" "$n" "$(rel "$(dirname "$f")")"
+  done
+}
+# Plugin folders passed as --plugin-dir by the claude wrapper script, if any
+plugin_dirs() {
+  w=$(command -v claude 2>/dev/null) || return 0
+  w=$(readlink -f "$w" 2>/dev/null || echo "$w")
+  [ -f "$w" ] && [ "$(head -c 2 "$w")" = "#!" ] || return 0
+  tr -s ' \t' '\n\n' < "$w" | tr -d "'\"" | awk 'p { print; p = 0 } $0 == "--plugin-dir" { p = 1 }'
+}
+{
+  find -L "$HOME/.claude/skills" -maxdepth 4 -type f -name SKILL.md 2>/dev/null
+  plugin_dirs | while IFS= read -r p; do find -L "$p/skills" -maxdepth 3 -type f -name SKILL.md 2>/dev/null; done
+} | sort -u | budget_rows "Claude Code" > "$TMP/budget"
+find -L "$HOME/.codex/skills" "$HOME/.agents/skills" -maxdepth 4 -type f -name SKILL.md 2>/dev/null \
+  | sort -u | budget_rows "Codex" >> "$TMP/budget"
+{ printf 'client\tchars\tname\tpath\n'; sort -t$'\t' -k1,1 -k2,2nr "$TMP/budget"; } > "$OUT/budget.tsv"
+
+say "### Context budget"
+say ""
+say "What each session starts with: every loaded skill's name and description, plus the instruction file. Tokens are estimated as characters / 4. Plugins are counted from the \`claude\` wrapper's \`--plugin-dir\` list (their skills only, not their agents or commands). Per-skill numbers in budget.tsv."
+say ""
+say "| client | skills | description chars | instruction file chars | est. tokens |"
+say "|---|---|---|---|---|"
+for c in "Claude Code" "Codex"; do
+  case "$c" in Claude*) i="$HOME/.claude/CLAUDE.md" ;; *) i="$HOME/.codex/AGENTS.md" ;; esac
+  ic=0; [ -f "$i" ] && ic=$(wc -c < "$i" | tr -d ' ')
+  set -- $(awk -F'\t' -v c="$c" '$1 == c { n++; s += $2 } END { print n + 0, s + 0 }' "$TMP/budget")
+  say "| $c | $1 | $2 | $ic | ~$(( ($2 + ic) / 4 )) |"
+done
+say ""
+say "Longest descriptions (the first to shorten or drop):"
+sort -t$'\t' -k2,2nr "$TMP/budget" | awk -F'\t' '!seen[$3]++' | head -5 \
+  | awk -F'\t' '{ printf "%5d  %s  (%s)  %s\n", $2, $3, $1, $4 }' | code
 
 # ------------------------------------------------------------ 8. other agent files
 h "8. Commands, agents, hooks, project-level files"

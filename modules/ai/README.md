@@ -340,6 +340,10 @@ cd ~/.nixcfg && git rm modules/ai/local/agents/<name>.md && nixSwitch && gcm "fe
   too: run `nix flake update <input>` again later, or drop that skill.
 - `aiaudit` on both machines lists every skill, plugin copy and config file; the
   same `content_sha` in both `skills.tsv` files means identical skills.
+- Its **Context budget** table shows how much every Claude Code and Codex
+  session starts with (skill names and descriptions, plus the standing
+  instructions) and the five longest descriptions. Check it after adding a
+  skill source; trim or drop skills if it keeps growing.
 - `ls -l ~/.claude/skills ~/.codex/skills` shows which skills are Nix links.
 - `ls -l ~/.claude/CLAUDE.md ~/.codex/AGENTS.md` shows the standing
   instructions as Nix links.
