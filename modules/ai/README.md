@@ -18,7 +18,7 @@ command.
 |---|---|
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
 | `mcp.nix` | MCP servers for Claude Code |
-| `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex |
+| `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
 | `local.nix` | Your own skills, agents and slash commands, read from `local/` |
 | `local/` | The files themselves: `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, and `skills/voice/`, your writing voice (see "Your writing voice" below) |
 
@@ -199,6 +199,10 @@ cd ~/.nixcfg && git rm -r modules/ai/local/skills/my-skill && nixSwitch && gcm "
 4. The steps in "Every change", including `nix flake lock`.
 
 Skill names must be unique across all sources, including `local/skills/`.
+`nixSwitch` checks this and stops with the clashing name and its sources, so
+nothing is linked until you drop one. It also stops on a skill whose `SKILL.md`
+has no `description:` or whose `name:` doesn't match its folder (see
+"Checking").
 
 ### Remove skills from someone else's repo
 
@@ -309,6 +313,11 @@ cd ~/.nixcfg && git rm modules/ai/local/agents/<name>.md && nixSwitch && gcm "fe
 
 ## Checking
 
+- Every switch checks all skills first (`skills.nix`). It stops, naming each
+  skill and what's wrong, if a name is used by two sources or listed twice, or
+  if a `SKILL.md` doesn't start with a `---` block, has a `name:` that isn't
+  its folder name, or has no `description:`. A third-party update can trip it
+  too: run `nix flake update <input>` again later, or drop that skill.
 - `aiaudit` on both machines lists every skill, plugin copy and config file; the
   same `content_sha` in both `skills.tsv` files means identical skills.
 - `ls -l ~/.claude/skills ~/.codex/skills` shows which skills are Nix links.

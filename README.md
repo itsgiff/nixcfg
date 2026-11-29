@@ -37,7 +37,7 @@ User `paul` on both, with fish as the login shell.
 │   ├── ai/                       # AI clients, shared by both hosts (see modules/ai/README.md):
 │   │   ├── claude-code.nix       #   Claude Code package, user settings and plugins
 │   │   ├── mcp.nix               #   MCP servers for Claude Code
-│   │   ├── skills.nix            #   Skills from other repos, for Claude Code and Codex
+│   │   ├── skills.nix            #   Skills from other repos, for Claude Code and Codex; checks all skills
 │   │   ├── local.nix             #   Your own skills, agents and slash commands, from local/
 │   │   ├── local/                #   skills/<name>/SKILL.md, agents/<name>.md, commands/<name>.md
 │   │   │   └── skills/

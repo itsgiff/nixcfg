@@ -7,6 +7,12 @@
 # Sources are pinned flake inputs; fullUpdate moves them. To add a skill,
 # add its source as an input (flake = false) and its name below. Skills from
 # your claude.ai account sync by themselves and don't belong here.
+#
+# Every switch also checks all skills, these and local/skills/, and stops
+# with a message instead of linking a broken set: a name used twice (only one
+# would be linked, or Home Manager would mangle both), or a SKILL.md whose
+# name: doesn't match its folder or that has no description:. A healthy repo
+# builds exactly as before.
 { lib, pkgs, inputs, ... }:
 
 let
@@ -53,8 +59,81 @@ let
   skills =
     lib.genAttrs emilkowalski (name: "${inputs.emilkowalski-skills}/skills/${name}")
     // lib.genAttrs founder (name: "${inputs.founder-skill}/skills/${name}");
+
+  # --- Checks ---------------------------------------------------------------
+
+  # Your own skills, the folders local.nix links from local/skills/. Read here
+  # only so the checks see every source.
+  localDir = ./local/skills;
+  local = lib.attrNames (lib.filterAttrs (_: type: type == "directory")
+    (lib.optionalAttrs (builtins.pathExists localDir) (builtins.readDir localDir)));
+
+  # Names listed more than once, across sources or within one list
+  sources = { inherit emilkowalski founder local; };
+  allNames = lib.concatLists (lib.attrValues sources);
+  duplicates = lib.unique (lib.filter (n: lib.count (m: m == n) allNames > 1) allNames);
+  sourcesOf = n: lib.attrNames (lib.filterAttrs (_: names: lib.elem n names) sources);
+
+  # The lines between a SKILL.md's opening and closing ---, or null
+  frontmatter = dir:
+    let
+      file = "${dir}/SKILL.md";
+      lines = lib.splitString "\n" (builtins.readFile file);
+      end = lib.lists.findFirstIndex (l: lib.trim l == "---") null (lib.tail lines);
+    in
+    if builtins.pathExists file && lib.trim (lib.head lines) == "---" && end != null
+    then lib.take end (lib.tail lines)
+    else null;
+
+  # A top-level key's value (quotes removed) and the line after it, or null
+  field = fm: key:
+    let
+      i = lib.lists.findFirstIndex (lib.hasPrefix "${key}:") null fm;
+      unquote = v: lib.removeSuffix "\"" (lib.removePrefix "\"" (lib.removeSuffix "'" (lib.removePrefix "'" v)));
+    in
+    if i == null then null else {
+      value = unquote (lib.trim (lib.removePrefix "${key}:" (lib.elemAt fm i)));
+      next = if i + 1 < lib.length fm then lib.elemAt fm (i + 1) else "";
+    };
+
+  # A description on its own line, or a > / | block with an indented first line
+  hasDescription = fm:
+    let
+      d = field fm "description";
+      block = lib.elem d.value [ "" ">" ">-" ">+" "|" "|-" "|+" ];
+    in
+    d != null && (if block then lib.hasPrefix " " d.next && lib.trim d.next != "" else true);
+
+  problem = name: dir:
+    let
+      fm = frontmatter dir;
+      n = field fm "name";
+    in
+    if fm == null then "${name}: no SKILL.md, or it doesn't start with a --- frontmatter block"
+    else if n == null || n.value != name then
+      "${name}: SKILL.md says name: ${if n == null then "(missing)" else n.value}, but its folder is ${name}"
+    else if !hasDescription fm then "${name}: SKILL.md has no description:, so agents can't tell when to use it"
+    else null;
+
+  allSkills = skills // lib.genAttrs local (name: localDir + "/${name}");
+  problems = lib.filter (p: p != null) (lib.mapAttrsToList problem allSkills);
 in
 {
+  assertions = [
+    {
+      assertion = duplicates == [ ];
+      message = "modules/ai: each skill name must be used once. Listed more than once: "
+        + lib.concatMapStringsSep "; " (n: "${n} (in ${lib.concatStringsSep ", " (sourcesOf n)})") duplicates
+        + ". Drop one from its list in skills.nix, or rename the folder in local/skills/.";
+    }
+    {
+      # Skipped while names clash: a clashing local skill would be checked twice
+      assertion = duplicates != [ ] || problems == [ ];
+      message = "modules/ai: fix these skills (folder name: problem):\n  "
+        + lib.concatStringsSep "\n  " problems;
+    }
+  ];
+
   programs.claude-code.skills = skills;
 
   # The CLI and skills are managed here; the ChatGPT app still writes
