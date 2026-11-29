@@ -129,6 +129,22 @@
         "type": "github"
       }
     },
+    "founder-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791335168,
+        "narHash": "sha256-azcSwGVakWeiyoHpAFcx20S35Mv0E6elp8lvbMSvEhI=",
+        "owner": "Jakeschincariol",
+        "repo": "founder-skill",
+        "rev": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Jakeschincariol",
+        "repo": "founder-skill",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -241,6 +257,7 @@
         "claude-plugins-official": "claude-plugins-official",
         "codex-desktop": "codex-desktop",
         "emilkowalski-skills": "emilkowalski-skills",
+        "founder-skill": "founder-skill",
         "home-manager": "home-manager",
         "knowledge-work-plugins": "knowledge-work-plugins",
         "nix-darwin": "nix-darwin",

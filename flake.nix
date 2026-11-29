@@ -40,6 +40,10 @@
       url = "github:emilkowalski/skills";
       flake = false;
     };
+    founder-skill = {
+      url = "github:Jakeschincariol/founder-skill";
+      flake = false;
+    };
 
     # ChatGPT desktop app (with Codex) for Linux: wraps OpenAI's official .deb
     # (x1 only). No nixpkgs follows: it builds against the nixos-unstable it

@@ -34,7 +34,25 @@ let
     "write-swift"
   ];
 
-  skills = lib.genAttrs emilkowalski (name: "${inputs.emilkowalski-skills}/skills/${name}");
+  # github:Jakeschincariol/founder-skill (test a business idea before launch:
+  # board, CFO, pricing, buyer panel, launch and marketing plans)
+  founder = [
+    "founder-board"
+    "founder-brand"
+    "founder-cfo"
+    "founder-competitors"
+    "founder-consumer"
+    "founder-launch"
+    "founder-marketing"
+    "founder-offer"
+    "founder-ops"
+    "founder-plan"
+    "founder-pricing"
+  ];
+
+  skills =
+    lib.genAttrs emilkowalski (name: "${inputs.emilkowalski-skills}/skills/${name}")
+    // lib.genAttrs founder (name: "${inputs.founder-skill}/skills/${name}");
 in
 {
   programs.claude-code.skills = skills;
