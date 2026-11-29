@@ -38,8 +38,9 @@ User `paul` on both, with fish as the login shell.
 │   │   ├── claude-code.nix       #   Claude Code package, user settings and plugins
 │   │   ├── mcp.nix               #   MCP servers for Claude Code
 │   │   ├── skills.nix            #   Skills from other repos, for Claude Code and Codex; checks all skills
-│   │   ├── local.nix             #   Your own skills, agents and slash commands, from local/
-│   │   ├── local/                #   skills/<name>/SKILL.md, agents/<name>.md, commands/<name>.md
+│   │   ├── local.nix             #   Your own standing instructions, skills, agents and slash commands, from local/
+│   │   ├── local/                #   AGENTS.md, skills/<name>/SKILL.md, agents/<name>.md, commands/<name>.md
+│   │   │   ├── AGENTS.md         #     Standing instructions for every session: ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md
 │   │   │   └── skills/
 │   │   │       ├── nixcfg/       #     House rules for agents working on this repo (patches only, checks, gotchas)
 │   │   │       └── voice/        #     Paul's writing voice: core rules plus offers, letters, career, texts (samples stay private in ~/.voice)

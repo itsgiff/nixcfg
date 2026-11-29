@@ -10,7 +10,7 @@ command.
 | Layer | What | Managed by |
 |---|---|---|
 | Account | claude.ai skills, connectors, projects and memory; ChatGPT/Codex plugins and connectors | The Claude and ChatGPT apps. They sync to every device by themselves, so they stay out of nixcfg |
-| Machine | Claude Code (binary, settings, plugins, MCP servers, skills, agents, slash commands); Codex CLI and skills | This folder |
+| Machine | Claude Code (binary, settings, plugins, MCP servers, skills, agents, slash commands, `~/.claude/CLAUDE.md`); Codex CLI, skills and `~/.codex/AGENTS.md` | This folder |
 | Project | `.claude/settings.json`, `.mcp.json`, `CLAUDE.md` / `AGENTS.md`, project skills in `.claude/skills/` | Committed in that project's own repo |
 | App state | `~/.claude.json`, sessions, history, sign-ins, `~/.codex/config.toml` | Never managed (the apps rewrite these) |
 
@@ -19,8 +19,8 @@ command.
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
 | `mcp.nix` | MCP servers for Claude Code |
 | `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
-| `local.nix` | Your own skills, agents and slash commands, read from `local/` |
-| `local/` | The files themselves: `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, and `skills/voice/`, your writing voice (see "Your writing voice" below) |
+| `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/` |
+| `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, and `skills/voice/`, your writing voice (see "Your writing voice" below) |
 
 Plugins and MCP servers are passed by the `claude` command's wrapper
 (`--plugin-dir`), so they apply to Claude Code started with `claude`. Claude
@@ -255,6 +255,26 @@ Delete its line from `plugins`. If it was the last plugin from that input,
 remove the input from `flake.nix` too. Then the steps in "Every change",
 including `nix flake lock`.
 
+## Standing instructions (Claude Code and Codex)
+
+`local/AGENTS.md` holds the rules every session should follow, in any repo:
+ask before committing or sending anything, say which machine you're on, short
+plain answers, `[VERIFY]` for missing facts. `local.nix` links the same file to
+`~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, so both agents read identical
+text. Skills load only for certain tasks; this file loads every time, so keep
+it short.
+
+To change a rule, edit `local/AGENTS.md`, then the steps in "Every change",
+with `gcm "feat(ai): <what changed> in the standing instructions"`. Both links
+are read-only, so Claude Code's user-level memory (`#` notes, `/memory`, the
+`claude-md-management` plugin at user level) can't save there: add the rule
+here instead. Project-level `CLAUDE.md`/`AGENTS.md` files still work as usual.
+
+The GitHub mirror is public, so the file holds rules only, nothing private.
+claude.ai, ChatGPT and Gemini don't read it; paste it into their custom
+instructions by hand if you want it there too. Gemini CLI (`~/.gemini/GEMINI.md`)
+isn't wired up because it isn't installed.
+
 ## Your own agents and slash commands (Claude Code only)
 
 Codex has no equivalent, so these go to Claude Code only.
@@ -321,6 +341,8 @@ cd ~/.nixcfg && git rm modules/ai/local/agents/<name>.md && nixSwitch && gcm "fe
 - `aiaudit` on both machines lists every skill, plugin copy and config file; the
   same `content_sha` in both `skills.tsv` files means identical skills.
 - `ls -l ~/.claude/skills ~/.codex/skills` shows which skills are Nix links.
+- `ls -l ~/.claude/CLAUDE.md ~/.codex/AGENTS.md` shows the standing
+  instructions as Nix links.
 - If a new agent, command or skill has the same name as a file you made by hand,
   Home Manager renames yours to `*.hm-bak`:
   `find ~/.claude ~/.codex -name '*.hm-bak'`.
