@@ -20,7 +20,7 @@ command.
 | `mcp.nix` | MCP servers for Claude Code |
 | `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex |
 | `local.nix` | Your own skills, agents and slash commands, read from `local/` |
-| `local/` | The files themselves: `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo |
+| `local/` | The files themselves: `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, and `skills/voice/`, your writing voice (see "Your writing voice" below) |
 
 Plugins and MCP servers are passed by the `claude` command's wrapper
 (`--plugin-dir`), so they apply to Claude Code started with `claude`. Claude
@@ -315,6 +315,35 @@ cd ~/.nixcfg && git rm modules/ai/local/agents/<name>.md && nixSwitch && gcm "fe
 - If a new agent, command or skill has the same name as a file you made by hand,
   Home Manager renames yours to `*.hm-bak`:
   `find ~/.claude ~/.codex -name '*.hm-bak'`.
+
+## Your writing voice
+
+`local/skills/voice/` teaches Claude Code and Codex how you write. `SKILL.md`
+holds the core voice (rhythm, banned phrases, `[VERIFY]` for any missing fact,
+no invented feelings), and `references/` has one file per kind of writing:
+`offers.md`, `letters.md`, `career.md` and `personal-and-texts.md`. The agent
+opens only the one the task needs.
+
+These files are public on the GitHub mirror, so they hold rules only. Real
+samples and career facts live in a private Gitea repo, `paul/voice-samples`,
+cloned to `~/.voice` on each machine:
+
+```
+~/.voice/offers/    ~/.voice/letters/    ~/.voice/texts/    one sample per file
+~/.voice/career/facts.md                                     real roles, dates and numbers
+```
+
+```fish
+git clone gitea:paul/voice-samples ~/.voice    # once per machine
+```
+
+The skill reads 2 or 3 samples from `~/.voice` when it exists and works without
+it. Adding a sample is a commit in `~/.voice` and a `git pull` there on the
+other machine; no switch. Changing a rule is a normal nixcfg change to
+`local/skills/voice/`.
+
+claude.ai, ChatGPT and Gemini don't read these files. Paste `SKILL.md` (or a
+short version of it) into each one's custom instructions by hand.
 
 ## Undo
 
