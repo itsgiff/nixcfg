@@ -189,6 +189,22 @@ in
     # Own dock icon instead of grouping under Chrome (same scheme as Notion)
     settings.StartupWMClass = "chrome-web.whatsapp.com__-Default";
   };
+
+  # Gemini: Google's desktop app is macOS and Windows only, and nixpkgs has no
+  # Gemini app, so the same Chrome --app approach as Notion and Perplexity
+  # (signed in with Chrome's Google account). Icon: simple-icons logo in the
+  # brand colour, like Perplexity's.
+  xdg.desktopEntries.gemini = {
+    name = "Gemini";
+    genericName = "AI assistant";
+    comment = "Google Gemini in a Chrome app window";
+    icon = "${./icons/gemini.svg}";
+    exec = "${pkgs.google-chrome}/bin/google-chrome-stable --app=https://gemini.google.com";
+    categories = [ "Network" ];
+    terminal = false;
+    # Own dock icon instead of grouping under Chrome (same scheme as Notion)
+    settings.StartupWMClass = "chrome-gemini.google.com__-Default";
+  };
   
   # Files (Nautilus) sidebar bookmarks: the NFS shares from the Synology
   # (modules/nixos/nfs.nix) and Downloads. Add bookmarks here, not in Files:

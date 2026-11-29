@@ -113,6 +113,7 @@
       "google-chrome"
       "gcloud-cli"
       "google-drive"
+      "google-gemini"           # Google's Gemini app (Apple silicon, macOS 15+; updates itself)
       "granola"
       "handbrake-app"
       "jamie"
