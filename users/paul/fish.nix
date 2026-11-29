@@ -28,7 +28,7 @@ in {
     # Linux-specific aliases for paul - only added when running on Linux
   });
 
-  # fullUpdate: pull, update flake inputs, switch, then commit and push the new
+  # fullUpdate: pull (plus ~/.voice, if cloned), update flake inputs, switch, then commit and push the new
   # flake.lock as "chore(flake): update inputs on <host>". On the Mac it also
   # runs brewup. Stops at the first failure and commits only after a good switch.
   # Before pulling it checks the internet and origin (Gitea, home network or VPN)
@@ -61,6 +61,13 @@ in {
 
       echo "==> git pull"
       git pull; or return 1
+
+      # Private voice samples (modules/ai/README.md): fast-forward only, and
+      # never stop the update over them
+      if test -d ~/.voice/.git
+        echo "==> git pull ~/.voice"
+        git -C ~/.voice pull --ff-only; or echo "fullUpdate: couldn't update ~/.voice; carrying on" >&2
+      end
 
       echo "==> nix flake update"
       nix flake update; or return 1

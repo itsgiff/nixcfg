@@ -26,6 +26,11 @@
       theme = "dark";
       tui = "fullscreen";
       agentPushNotifEnabled = true;
+
+      # The voice skill reads private writing samples from ~/.voice (a clone
+      # of gitea:paul/voice-samples, outside this repo); allow that without a
+      # prompt every time.
+      permissions.allow = [ "Read(~/.voice/**)" ];
     };
 
     plugins = [

@@ -338,9 +338,14 @@ git clone gitea:paul/voice-samples ~/.voice    # once per machine
 ```
 
 The skill reads 2 or 3 samples from `~/.voice` when it exists and works without
-it. Adding a sample is a commit in `~/.voice` and a `git pull` there on the
-other machine; no switch. Changing a rule is a normal nixcfg change to
+it. Claude Code may read `~/.voice/**` without asking (`permissions.allow` in
+`claude-code.nix`). Adding a sample is a commit and push in `~/.voice`; the
+other machine picks it up with its next `fullUpdate` (or `git -C ~/.voice pull`),
+with no switch. Changing a rule is a normal nixcfg change to
 `local/skills/voice/`.
+
+`nixinit.sh` doesn't clone `~/.voice`: on a new machine the `gitea` SSH alias
+and keys only exist after the first switch, so clone it by hand after that.
 
 claude.ai, ChatGPT and Gemini don't read these files. Paste `SKILL.md` (or a
 short version of it) into each one's custom instructions by hand.
