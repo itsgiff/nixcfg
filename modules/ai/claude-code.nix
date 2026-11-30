@@ -31,6 +31,17 @@
       # of gitea:paul/voice-samples, outside this repo); allow that without a
       # prompt every time.
       permissions.allow = [ "Read(~/.voice/**)" ];
+
+      # Skills are declared in skills.nix. The find-skills skill would install
+      # what it finds with the skills CLI, which writes unmanaged copies on
+      # this machine only; block that, but keep `npx skills find`.
+      permissions.deny = [
+        "Bash(npx skills add:*)"
+        "Bash(npx skills update:*)"
+        "Bash(npx skills remove:*)"
+        "Bash(npx -y skills add:*)"
+        "Bash(npx skills@latest add:*)"
+      ];
     };
 
     plugins = [

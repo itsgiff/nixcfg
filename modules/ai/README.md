@@ -204,6 +204,20 @@ nothing is linked until you drop one. It also stops on a skill whose `SKILL.md`
 has no `description:` or whose `name:` doesn't match its folder (see
 "Checking").
 
+### Find a skill to add
+
+`find-skills` (from `vercel-labs/skills`) lets Claude Code and Codex search
+[skills.sh](https://skills.sh/) when you ask "is there a skill for X". Use it
+to find one, then add it with the recipe above. Never install with
+`npx skills add`: it puts an unmanaged copy on that machine only (Codex's goes
+to `~/.agents/skills`, which nixcfg doesn't own) and writes
+`~/.agents/.skill-lock.json`. `local/AGENTS.md` tells both agents this, and
+Claude Code also denies `npx skills add`, `update` and `remove`
+(`permissions.deny` in `claude-code.nix`). `npx skills find` needs Node: the
+x1 has `nodejs`, the Mac only has `npx` through fnm. Without it the skill
+browses skills.sh instead. `aiaudit` shows any stray
+`~/.agents/.skill-lock.json`.
+
 ### Remove skills from someone else's repo
 
 Delete the names from their list in `skills.nix`. If none are left from that
@@ -259,7 +273,7 @@ including `nix flake lock`.
 
 `local/AGENTS.md` holds the rules every session should follow, in any repo:
 ask before committing or sending anything, say which machine you're on, short
-plain answers, `[VERIFY]` for missing facts. `local.nix` links the same file to
+plain answers, `[VERIFY]` for missing facts, and no `npx skills add`. `local.nix` links the same file to
 `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, so both agents read identical
 text. Skills load only for certain tasks; this file loads every time, so keep
 it short.

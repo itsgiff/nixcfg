@@ -13,3 +13,6 @@ for particular tasks.
   to act on it. No em-dash chains.
 - Say when you're guessing or haven't verified something. Mark any fact you
   don't have as `[VERIFY]` instead of inventing it.
+- Skills are managed by nixcfg (`modules/ai/skills.nix`). To find one, use
+  skills.sh or `npx skills find`, but never run `npx skills add`, `update` or
+  `remove`: suggest adding the skill's repo to nixcfg instead.

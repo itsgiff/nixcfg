@@ -6,7 +6,9 @@
 #
 # Sources are pinned flake inputs; fullUpdate moves them. To add a skill,
 # add its source as an input (flake = false) and its name below. Skills from
-# your claude.ai account sync by themselves and don't belong here.
+# your claude.ai account sync by themselves and don't belong here. Never
+# install with `npx skills add`: it writes unmanaged copies on one machine
+# (Codex's to ~/.agents/skills, which this module doesn't own).
 #
 # Every switch also checks all skills, these and local/skills/, and stops
 # with a message instead of linking a broken set: a name used twice (only one
@@ -56,9 +58,17 @@ let
     "founder-pricing"
   ];
 
+  # github:vercel-labs/skills (search skills.sh for a skill that fits a task).
+  # Discovery only: local/AGENTS.md says to propose a patch here instead of
+  # running `npx skills add`, and claude-code.nix denies it in Claude Code.
+  vercel = [
+    "find-skills"
+  ];
+
   skills =
     lib.genAttrs emilkowalski (name: "${inputs.emilkowalski-skills}/skills/${name}")
-    // lib.genAttrs founder (name: "${inputs.founder-skill}/skills/${name}");
+    // lib.genAttrs founder (name: "${inputs.founder-skill}/skills/${name}")
+    // lib.genAttrs vercel (name: "${inputs.vercel-skills}/skills/${name}");
 
   # --- Checks ---------------------------------------------------------------
 
@@ -69,7 +79,7 @@ let
     (lib.optionalAttrs (builtins.pathExists localDir) (builtins.readDir localDir)));
 
   # Names listed more than once, across sources or within one list
-  sources = { inherit emilkowalski founder local; };
+  sources = { inherit emilkowalski founder vercel local; };
   allNames = lib.concatLists (lib.attrValues sources);
   duplicates = lib.unique (lib.filter (n: lib.count (m: m == n) allNames > 1) allNames);
   sourcesOf = n: lib.attrNames (lib.filterAttrs (_: names: lib.elem n names) sources);

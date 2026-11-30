@@ -262,7 +262,8 @@
         "knowledge-work-plugins": "knowledge-work-plugins",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
-        "superpowers": "superpowers"
+        "superpowers": "superpowers",
+        "vercel-skills": "vercel-skills"
       }
     },
     "superpowers": {
@@ -308,6 +309,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "vercel-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796012644,
+        "narHash": "sha256-3SObIdDUWTnPUiqDmZMzZMdNDqFfWKFCd8Y1kAh/6Gk=",
+        "owner": "vercel-labs",
+        "repo": "skills",
+        "rev": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vercel-labs",
+        "repo": "skills",
         "type": "github"
       }
     }
