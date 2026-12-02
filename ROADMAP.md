@@ -40,7 +40,6 @@ its own track only once it has three or more items.
 - [AI] Codex CLI on both machines — both (93)
 - [AI] Voice skill with private samples in ~/.voice — both (95)
 - [AI] Starter skills: home-manager, nix-darwin, nix-language, writing-for-agents, grilling, handoff, security-best-practices — both
-- [Docs] Roadmap in git and Notion — both
 
 Now is over the limit of 3. Close or move tasks back to Next before
 starting anything new.
@@ -48,14 +47,21 @@ starting anything new.
 ## Next
 
 - [Hosts] x1 catch-up: pull and switch the Nov 29 – Dec 2 AI changes — x1 (Dec 9)
-- [AI] skilldiff: read upstream skill changes after a flake update — both
-- [Resilience] Restore plan: x1 restic and Mac Time Machine to the Synology; nixinit restores SSH keys and ~/.voice — both
-- [Core] Move to the 26.11 releases once they're stable — both
+- [Resilience] Finish the restore plan for files outside nixcfg: x1 restic and Mac Time Machine to the Synology; nixinit restores SSH keys and ~/.voice — both
+- [AI] Pin a Codex newer than 0.92, which unblocks second-opinion — both
+- [Core] Check gate before push: `nix flake check` and both systems evaluate (pre-push hook or Gitea action) — both
+- [Core] Secrets: record adopt or skip for nix-secrets (evaluated Nov 24) — both
 
 ## Later
 
+- [AI] skilldiff: read upstream skill changes after a flake update — both
+- [Core] Weekly flake update on a branch, with a summary of what changed — both
+- [Core] Move to the 26.11 releases once they're stable — both
+- [Core] Orin: what it needs from nixcfg, e.g. a host module — both (becomes its own track at three items)
+- [AI] second-opinion skill (Trail of Bits), as-is: Codex reviews a diff; needs the newer Codex above — both
 - [AI] research skill (mattpocock/skills): primary-source research saved as Markdown — both
-- [AI] second-opinion skill (Trail of Bits), as-is: Codex reviews a diff; waits for a pinned Codex newer than 0.92 — both
+- [AI] Job-search skill that reuses the voice skill's career guide — both
+- [AI] Stacklogic skill for that work's conventions — both
 - [AI] Anthropic document skills (pdf, docx, xlsx, pptx) with their Python and LibreOffice dependencies — both
 - [Resilience] Off-site copy: Synology Hyper Backup to the second Synology (outside the repo)
 
