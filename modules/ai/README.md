@@ -17,7 +17,7 @@ command.
 | File | What it declares |
 |---|---|
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
-| `mcp.nix` | MCP servers for Claude Code |
+| `mcp.nix` | MCP servers for Claude Code: `nixos` (option and package search) and `playwright` (a browser) |
 | `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
 | `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/` |
 | `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, and `skills/voice/`, your writing voice (see "Your writing voice" below) |
@@ -94,6 +94,18 @@ Pick the first kind that fits, and add a block inside `servers = { … };`:
 The block's name (`nixos`, `context7`, …) is the name Claude Code shows. Then
 the steps in "Every change", with `gcm "feat(ai): add <name> MCP server"`. In a
 new `claude` session, `/mcp` lists it with its status.
+
+### The browser (Playwright)
+
+`playwright` in `mcp.nix` gives Claude Code a browser for what WebFetch can't
+do: pages built by JavaScript, clicking, filling forms, screenshots. It's
+Microsoft's Playwright MCP from nixpkgs, with its own Chromium on both
+machines (it never touches Google Chrome or your profile). `--isolated` keeps
+the browser profile in memory, so each session starts signed out and leaves
+nothing on disk. The window opens where you can see it. Claude Code asks
+before each browser action; answer "don't ask again" only for tools you're
+happy to let it use freely (for example `browser_snapshot`). Ask for it by
+name ("use the Playwright browser to …") when you want it instead of WebFetch.
 
 ### An MCP server that needs a token or key
 

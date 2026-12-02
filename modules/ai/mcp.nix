@@ -27,6 +27,18 @@ in
         command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
       };
 
+      # A browser Claude Code can drive (Microsoft's Playwright MCP): open a
+      # page, click, fill forms, read what JavaScript renders, take screenshots.
+      # The nixpkgs package brings its own Chromium, so it doesn't use or need
+      # Google Chrome, and nothing is downloaded at run time. --isolated keeps
+      # the profile in memory: every session starts signed out of everything
+      # and nothing is saved to disk. The window is visible (headed) so you can
+      # watch it; Claude Code asks before each browser action unless you allow it.
+      playwright = {
+        command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
+        args = [ "--isolated" ];
+      };
+
       # Examples. Uncomment one (or copy it), then switch.
       #
       # Needs a token, read from a file outside the repo when the server starts.
