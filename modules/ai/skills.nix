@@ -76,11 +76,33 @@ let
     "nix-language"
   ];
 
+  # Sources that keep skills in subfolders: skill name = its folder under
+  # skills/ in that repo.
+
+  # github:mattpocock/skills (stress-test a plan with questions, hand a session
+  # to a fresh agent, write skills and AGENTS.md well). handoff only runs when
+  # you call it, in both Claude Code and Codex. grill-me is left out: it only
+  # calls grilling through Claude Code's Skill tool, which Codex doesn't have,
+  # and grilling answers "grill me" by itself.
+  mattpocock = {
+    grilling = "productivity/grilling";
+    handoff = "productivity/handoff";
+    writing-for-agents = "productivity/writing-for-agents";
+  };
+
+  # github:openai/skills (security review of Python, JS/TS and Go code; runs
+  # only when you ask for a security review)
+  openai = {
+    security-best-practices = ".curated/security-best-practices";
+  };
+
   skills =
     lib.genAttrs emilkowalski (name: "${inputs.emilkowalski-skills}/skills/${name}")
     // lib.genAttrs founder (name: "${inputs.founder-skill}/skills/${name}")
     // lib.genAttrs vercel (name: "${inputs.vercel-skills}/skills/${name}")
-    // lib.genAttrs nix (name: "${inputs.nix-skills}/skills/${name}");
+    // lib.genAttrs nix (name: "${inputs.nix-skills}/skills/${name}")
+    // lib.mapAttrs (_: dir: "${inputs.mattpocock-skills}/skills/${dir}") mattpocock
+    // lib.mapAttrs (_: dir: "${inputs.openai-skills}/skills/${dir}") openai;
 
   # --- Checks ---------------------------------------------------------------
 
@@ -91,7 +113,11 @@ let
     (lib.optionalAttrs (builtins.pathExists localDir) (builtins.readDir localDir)));
 
   # Names listed more than once, across sources or within one list
-  sources = { inherit emilkowalski founder vercel nix local; };
+  sources = {
+    inherit emilkowalski founder vercel nix local;
+    mattpocock = lib.attrNames mattpocock;
+    openai = lib.attrNames openai;
+  };
   allNames = lib.concatLists (lib.attrValues sources);
   duplicates = lib.unique (lib.filter (n: lib.count (m: m == n) allNames > 1) allNames);
   sourcesOf = n: lib.attrNames (lib.filterAttrs (_: names: lib.elem n names) sources);

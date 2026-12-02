@@ -54,6 +54,16 @@
       url = "github:olafkfreund/nix-skills";
       flake = false;
     };
+    # Matt Pocock's skills; only grilling, handoff and writing-for-agents are linked
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+    # OpenAI's skills catalog; only security-best-practices is linked
+    openai-skills = {
+      url = "github:openai/skills";
+      flake = false;
+    };
 
     # ChatGPT desktop app (with Codex) for Linux: wraps OpenAI's official .deb
     # (x1 only). No nixpkgs follows: it builds against the nixos-unstable it

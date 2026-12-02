@@ -207,7 +207,22 @@ cd ~/.nixcfg && git rm -r modules/ai/local/skills/my-skill && nixSwitch && gcm "
      // lib.genAttrs owner (name: "${inputs.owner-skills}/skills/${name}");
    ```
 
-   Change `skills/` to wherever that repo keeps them.
+   Change `skills/` to wherever that repo keeps them. If the repo keeps its
+   skills in subfolders (like `mattpocock` and `openai`), map each name to its
+   folder instead, and add the source to `sources` with `lib.attrNames` so the
+   checks see it:
+
+   ```nix
+   owner = {
+     skill-a = "category/skill-a";
+   };
+
+   # in skills:
+   // lib.mapAttrs (_: dir: "${inputs.owner-skills}/skills/${dir}") owner
+
+   # in sources:
+   owner = lib.attrNames owner;
+   ```
 4. The steps in "Every change", including `nix flake lock`.
 
 Skill names must be unique across all sources, including `local/skills/`.
@@ -241,6 +256,21 @@ differ) and the `nixos` MCP server (live option and package search). The
 `home-manager` skill checks how Home Manager is installed first, so it follows
 the module setup used here (switch with `nixSwitch`, never `home-manager
 switch`).
+
+### Planning, handoff and security skills
+
+- `grilling` (`mattpocock/skills`): say "grill me" on a plan and the agent asks
+  questions in rounds, each with its recommended answer, until every decision
+  is settled. Use it before asking for a patch.
+- `handoff` (same repo): `/handoff` in Claude Code, or "use the handoff skill"
+  in Codex, writes the session up in a file in your temp folder so a fresh
+  session, the other agent or the other laptop can pick it up. It never runs
+  on its own.
+- `writing-for-agents` (same repo): loads when you write or edit a skill,
+  `AGENTS.md` or `CLAUDE.md`, such as `local/AGENTS.md` or the skills in
+  `local/skills/`.
+- `security-best-practices` (`openai/skills`): a security review of Python,
+  JS/TS or Go code, only when you ask for one.
 
 ### Remove skills from someone else's repo
 
