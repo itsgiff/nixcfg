@@ -154,6 +154,7 @@
     curl nano wget tree jq
     cowsay unzip vim
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop   # Claude Desktop via aaddrick/claude-desktop-debian
+    inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity   # Antigravity 2.x via jacopone/antigravity-nix
 
     fish oh-my-fish
     git git-cliff git-crypt

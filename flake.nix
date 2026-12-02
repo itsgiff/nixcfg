@@ -78,6 +78,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Google Antigravity 2.x (the agent app) for Linux: wraps Google's official
+    # tarball in an FHS env; a bot bumps it several times a week (x1 only)
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs = { self, nixpkgs, home-manager, nix-darwin, ... }@inputs:
