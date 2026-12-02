@@ -21,6 +21,7 @@ User `paul` on both, with fish as the login shell.
 ~/.nixcfg/
 ├── flake.nix                     # Inputs and the two system outputs
 ├── flake.lock                    # Pinned input revisions
+├── ROADMAP.md                    # What's next, by track; status lives in Notion
 ├── hosts/
 │   ├── x1/
 │   │   ├── configuration.nix     # NixOS system config
@@ -101,6 +102,8 @@ The fish aliases are defined in `modules/fish.nix` and `users/paul/fish.nix`, an
 When Claude Code or Codex prepares a nixcfg change on either machine, the shared
 `nixcfg` skill has it work in a temporary clone and give you a patch in
 `~/Downloads` to apply and switch yourself.
+
+Pick the work from `ROADMAP.md`, and add new ideas there as a Later line.
 
 1. `git pull`
 2. Edit one thing.

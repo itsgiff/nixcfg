@@ -77,8 +77,9 @@ gcm "<type>(<scope>): <message>" && git push
 `gcm` is his fish function: it checks the conventional-commit format and runs
 `git commit -a` (tracked edits are staged; new files need the `git add` above).
 Types: feat, fix, docs, style, refactor, perf, test, build, chore, ci, revert.
-Scopes in use: `ai`, `x1`, `macbook`, `macOS`, `scripts`, `fish`, `flake`,
-`apps`, `home`, `modules`. Add a note to connect the VPN first if he may be
+Scopes are the ones listed under Tracks in `ROADMAP.md`: `flake`, `nixos`,
+`x1`, `darwin`, `macOS`, `macbook`, `homebrew`, `apps`, `home`, `modules`,
+`fish`, `git`, `ai`, `scripts`, `readme`. Add a note to connect the VPN first if he may be
 away from home (origin is Gitea on the LAN). If the change applies to the
 other machine too: `cd ~/.nixcfg && git pull && nixSwitch` there.
 
@@ -145,4 +146,7 @@ Every change is tracked in Notion: a task under the "nixcfg maintenance" task
 in the nixcfg project, assigned to Paul Gifford, with a **Commits:** line at the
 top linking each commit as `https://github.com/itsgiff/nixcfg/commit/<full hash>`.
 If Notion tools are available, follow that; if not, remind Paul at the end.
+Read `ROADMAP.md` before proposing new work. A new idea goes there as a Later
+line (`[Track] outcome — hosts`) in its own patch; the patch that finishes a
+task deletes that task's line.
 Routine flake updates stay in git only.
