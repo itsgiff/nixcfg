@@ -203,6 +203,22 @@
         "type": "github"
       }
     },
+    "nix-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790233682,
+        "narHash": "sha256-kpfzu06HYAMP/pmu3CRPQb+skIjZGByxvaUy7F08axw=",
+        "owner": "olafkfreund",
+        "repo": "nix-skills",
+        "rev": "f5c8e8b3b3255e323e5b84192d0b6ed2e79ef4f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "olafkfreund",
+        "repo": "nix-skills",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1772773019,
@@ -261,6 +277,7 @@
         "home-manager": "home-manager",
         "knowledge-work-plugins": "knowledge-work-plugins",
         "nix-darwin": "nix-darwin",
+        "nix-skills": "nix-skills",
         "nixpkgs": "nixpkgs_2",
         "superpowers": "superpowers",
         "vercel-skills": "vercel-skills"

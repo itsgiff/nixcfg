@@ -230,6 +230,18 @@ x1 has `nodejs`, the Mac only has `npx` through fnm. Without it the skill
 browses skills.sh instead. `aiaudit` shows any stray
 `~/.agents/.skill-lock.json`.
 
+### Nix reference skills
+
+`home-manager`, `nix-darwin` and `nix-language` (from `olafkfreund/nix-skills`,
+input `nix-skills`) give both agents upstream reference for Home Manager,
+nix-darwin and the Nix language. Each keeps its references copied from the
+upstream docs, with the source commit and hashes in `sources.json`. They work
+alongside the `nixcfg` skill (this repo's house rules, which win where the two
+differ) and the `nixos` MCP server (live option and package search). The
+`home-manager` skill checks how Home Manager is installed first, so it follows
+the module setup used here (switch with `nixSwitch`, never `home-manager
+switch`).
+
 ### Remove skills from someone else's repo
 
 Delete the names from their list in `skills.nix`. If none are left from that

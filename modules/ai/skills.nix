@@ -65,10 +65,22 @@ let
     "find-skills"
   ];
 
+  # github:olafkfreund/nix-skills (Home Manager, nix-darwin and the Nix
+  # language, each with references copied from upstream docs at a recorded
+  # commit). They read how a repo uses Home Manager before advising, and only
+  # propose rebuilds. The repo's other skills (NixOS wiki, devenv, microvm,
+  # nixpkgs packaging) don't fit this config.
+  nix = [
+    "home-manager"
+    "nix-darwin"
+    "nix-language"
+  ];
+
   skills =
     lib.genAttrs emilkowalski (name: "${inputs.emilkowalski-skills}/skills/${name}")
     // lib.genAttrs founder (name: "${inputs.founder-skill}/skills/${name}")
-    // lib.genAttrs vercel (name: "${inputs.vercel-skills}/skills/${name}");
+    // lib.genAttrs vercel (name: "${inputs.vercel-skills}/skills/${name}")
+    // lib.genAttrs nix (name: "${inputs.nix-skills}/skills/${name}");
 
   # --- Checks ---------------------------------------------------------------
 
@@ -79,7 +91,7 @@ let
     (lib.optionalAttrs (builtins.pathExists localDir) (builtins.readDir localDir)));
 
   # Names listed more than once, across sources or within one list
-  sources = { inherit emilkowalski founder vercel local; };
+  sources = { inherit emilkowalski founder vercel nix local; };
   allNames = lib.concatLists (lib.attrValues sources);
   duplicates = lib.unique (lib.filter (n: lib.count (m: m == n) allNames > 1) allNames);
   sourcesOf = n: lib.attrNames (lib.filterAttrs (_: names: lib.elem n names) sources);

@@ -49,6 +49,11 @@
       url = "github:vercel-labs/skills";
       flake = false;
     };
+    # Nix reference skills; only home-manager, nix-darwin and nix-language are linked
+    nix-skills = {
+      url = "github:olafkfreund/nix-skills";
+      flake = false;
+    };
 
     # ChatGPT desktop app (with Codex) for Linux: wraps OpenAI's official .deb
     # (x1 only). No nixpkgs follows: it builds against the nixos-unstable it
