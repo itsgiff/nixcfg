@@ -19,8 +19,9 @@ command.
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
 | `mcp.nix` | MCP servers for Claude Code: `nixos` (option and package search) and `playwright` (a browser) |
 | `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
-| `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/` |
-| `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, `skills/voice/`, your writing voice (see "Your writing voice" below), and `skills/marten-food-check/` (see "Marten food check" below) |
+| `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/`; builds the upload zips for your phone skills and warns when one isn't uploaded (see "Your skills on your phone") |
+| `skillpush.sh` | The `skillpush` command: copies those zips out and records each upload in `local/uploads.tsv` |
+| `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, `skills/voice/`, your writing voice (see "Your writing voice" below), and `skills/marten-food-check/` (see "Marten food check" below). `uploads.tsv` records which version of each phone skill is in each app |
 
 Plugins and MCP servers are passed by the `claude` command's wrapper
 (`--plugin-dir`), so they apply to Claude Code started with `claude`. Claude
@@ -388,7 +389,9 @@ cd ~/.nixcfg && git rm modules/ai/local/agents/<name>.md && nixSwitch && gcm "fe
 
 - **claude.ai skills and connectors:** add or remove them in the Claude app.
   They sync to Claude Desktop, claude.ai and Claude Code by themselves (on the
-  Mac, Claude Code keeps copies in `~/.claude/skills/synced/`). Don't put them here as well.
+  Mac, Claude Code keeps copies in `~/.claude/skills/synced/`). Don't put them here as well,
+  except your own skills listed in `phoneSkills`: those live here and are uploaded with
+  `skillpush` (see "Your skills on your phone").
 - **ChatGPT/Codex plugins and connectors:** the **Plugins** tab in the ChatGPT
   app. The app owns `~/.codex/config.toml`, so nixcfg never writes it.
 - **Per-project setup:** commit it in that project's repo (`.claude/`,
@@ -450,8 +453,48 @@ with no switch. Changing a rule is a normal nixcfg change to
 `nixinit.sh` doesn't clone `~/.voice`: on a new machine the `gitea` SSH alias
 and keys only exist after the first switch, so clone it by hand after that.
 
-claude.ai, ChatGPT and Gemini don't read these files. Paste `SKILL.md` (or a
-short version of it) into each one's custom instructions by hand.
+claude.ai, ChatGPT and Gemini don't read these files. `voice` is a phone
+skill, so `skillpush voice` gives you a zip to upload to each of them (see
+below). There, the skill works without `~/.voice`.
+
+## Your skills on your phone
+
+The Claude, ChatGPT and Gemini apps on your phone only see skills in your
+accounts, not these files. All three take the same skill zip, and none has an
+upload API, so the upload is by hand and nixcfg keeps track of it:
+
+- `phoneSkills` in `local.nix` lists the local skills that also go to your
+  accounts: `voice` and `marten-food-check` (a name without a folder in
+  `local/skills/` is skipped). `nixcfg` stays laptop-only.
+- Every switch builds `~/.local/share/skill-uploads/<skill>.zip` (the zip's
+  root is the skill's folder, as all three apps expect) and a version for each
+  skill, which changes only when a file in the skill changes.
+- Until `local/uploads.tsv` has that version for each app (`claude`,
+  `chatgpt`, `gemini`), the switch ends with a warning like
+  `paul profile: Skill voice (version …) isn't uploaded to chatgpt, gemini yet`.
+  Both machines read the same committed file, so one upload clears it on both.
+
+After changing a phone skill and switching:
+
+```fish
+skillpush                    # each phone skill, and which apps have its current version
+skillpush voice              # copies voice.zip to ~/Downloads/skill-uploads/ and opens the folder
+# upload it: claude.ai > Customize > Skills > + > Upload a skill
+#            chatgpt.com > Plugins > Skills > + > Upload from computer
+#            gemini.google.com > Customize > Skills > Upload
+# (if an app says the skill exists, delete the old one there first)
+skillpush --done voice       # or: skillpush --done voice claude gemini, for some apps only
+cd ~/.nixcfg && git add modules/ai/local/uploads.tsv && gcm "chore(ai): record voice uploads" && git push
+```
+
+Upload from the web or desktop apps; the phone apps pick the skill up from
+your account. In ChatGPT, call it with `@voice` in the Work tab. On the Mac,
+`skillpush` also compares the copy Claude Code syncs from your claude.ai
+account (`~/.claude/skills/synced/`), so Claude's side is checked for real;
+ChatGPT and Gemini can't be read back, so for them `uploads.tsv` is your word.
+
+To add a phone skill, add its name to `phoneSkills`; to drop one, remove the
+name and its rows in `uploads.tsv` (delete it in the apps by hand).
 
 ## Marten food check
 
@@ -461,11 +504,12 @@ against his 2020 IDEXX allergy panel, and gives Safe, Caution or Avoid. The
 panel scores are in `SKILL.md` and public on the GitHub mirror; the vet clinic
 and city are left out.
 
-The same skill is also a claude.ai account skill, which is the copy Claude
-Desktop, claude.ai and the phone use. This folder is the source: after
-changing `SKILL.md` here, upload it to claude.ai again (Settings, then
-Capabilities, then Skills) so the two stay the same. Claude Code lists both copies (the synced
-one and this one); `aiaudit`'s `content_sha` column shows when they differ.
+It is also a phone skill: the account copies in Claude, ChatGPT and Gemini
+are what Claude Desktop and the phone apps use. This folder is the source:
+after changing `SKILL.md` here and switching, upload it again with
+`skillpush marten-food-check` (see "Your skills on your phone"). Claude Code
+lists both Claude copies (the synced one and this one); `skillpush` and
+`aiaudit`'s `content_sha` column show when they differ.
 
 ## Undo
 

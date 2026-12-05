@@ -1,0 +1,3 @@
+# Phone skills uploaded to the Claude, ChatGPT and Gemini apps, written by
+# `skillpush --done`. Columns (tab-separated): skill, app, version, date.
+# A switch warns about every phone skill whose current version is missing here.

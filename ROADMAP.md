@@ -55,7 +55,6 @@ its own track only once it has three or more items.
 - [Core] Orin: what it needs from nixcfg, e.g. a host module — both (becomes its own track at three items)
 - [AI] second-opinion skill (Trail of Bits), as-is: Codex reviews a diff; needs the newer Codex above — both
 - [AI] Ponytail plugin and design-md skill (drafted Nov 26, never applied) — both
-- [AI] Voice upload bundle for claude.ai, ChatGPT and Gemini — both
 - [AI] research skill (mattpocock/skills): primary-source research saved as Markdown — both
 - [AI] Job-search skill that reuses the voice skill's career guide — both
 - [AI] Stacklogic skill for that work's conventions — both
