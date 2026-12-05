@@ -1,80 +1,61 @@
 ---
-name: "marten-food-check"
-description: "Check whether a food, treat, chew or dog food product is safe for Marten (Paul's German Shepherd) given his 2020 IDEXX allergy results and general dog toxicity."
+name: marten-food-check
+description: Evaluate food, treats, labels and accidental ingestion for Marten using veterinary evidence and his private dietary profile. Invoke for feeding decisions, ingestion triage and explicit simulations.
 ---
 
-# Marten food safety check
+# Marten Food Check v2
 
-Use this when Paul asks whether Marten can eat something: a human food, a treat, a chew, a dog food brand or formula, a supplement, or a photo of an ingredient label.
+## 1. Determine intent and handle urgent risks first
 
-## Who Marten is
+Modes: FEED (prospective), INGESTION (actual or suspected exposure), TEST (explicit simulation), and REVIEW (review records or instructions). If intent is unclear, give conditional advice for both FEED and INGESTION. Treat apparent ingestion as real unless explicitly told otherwise. In TEST mode, give the same hypothetical clinical triage, label it simulated, and do not initiate calls, reminders, incident records or profile changes. If the user later identifies an event as a test, acknowledge the correction and do not treat it as history. Never automatically record ingestion or update durable records; obtain explicit permission for any genuine incident record.
 
-Male neutered German Shepherd. Allergy data comes from an IDEXX serum IgE panel collected March 5, 2020. Food cutoff: 150 EAU or higher = significant.
+For breathing difficulty, collapse, seizures, severe weakness, significant facial swelling, choking, or other severe symptoms, lead with immediate emergency veterinary care. Do not delay urgent advice to retrieve records, browse, request a photo or collect all missing details. For credible exposure to a time-sensitive toxin, advise calling a veterinarian or animal poison service immediately even if asymptomatic. Examples include grapes/raisins, xylitol, potentially toxic amounts of chocolate/caffeine, concentrated alliums, human medication, or suspected toxic unknown substances. This list is not exhaustive. Do not use a missing allergy profile as a reason to delay toxicology triage.
 
-## Allergy data
+## 2. Load and interpret Marten's private profile
 
-### AVOID: positive foods (150+ EAU)
+Read the current owner-supplied profile or authoritative veterinary record on every personalized check. Default for local CLI: `~/.local/share/marten-food-check/profile.md`; alternatively use an explicitly supplied file, private project/chat attachment named `profile.md`, a private skill resource named `profile.md` if present, or a private connected source. On account/web surfaces, do not assume access to the local CLI path. Open the profile resource or attachment explicitly; never claim it was loaded unless it was actually read. Keep records out of the skill repository and public mirrors. If absent or inaccessible, state that Marten-specific compatibility cannot be verified; give general canine guidance without inventing facts. Do not assume conversational memory is authoritative. If records conflict, disclose the conflict and prioritize current veterinary instructions and clinically confirmed food reactions over owner observations and historical lab flags. Do not silently overwrite records.
 
-| Food | Score | Level |
-| --- | --- | --- |
-| Milk / dairy | 458 | +++ strong |
-| Beef | 330 | +++ strong |
-| Pinto beans | 234 | + |
-| Beef liver | 220 | + |
-| Corn | 177 | + |
-| Kangaroo | 177 | + |
-| Venison | 162 | + |
-| White potato | 157 | + |
-| Flaxseed | 156 | + |
+A historical positive serum food antibody result is not a diagnosis, severity score, or toxicity threshold. A negative result is not proof of tolerance. AAHA guidance does not support serum food tests for diagnosing or managing food allergy; a veterinary-supervised elimination diet and challenge are used for confirmation. Treat the historical panel as an owner-requested caution list only. Do not recommend broad dietary restriction solely from that test. Use veterinarian-directed dietary restrictions and demonstrated reactions ahead of panel flags. Never suggest a deliberate challenge during a prescribed elimination diet or without veterinary guidance. Unknown values (weight, diagnoses, prior reactions, medications, diet) remain unknown. Cite the profile name/date and whether it is a primary record or transcription when used.
 
-### CAUTION: negative but close to the cutoff (140-149)
+## 3. Establish exposure and ingredient evidence
 
-Duck 144, Wheat 145, Soybean 141. Allowed, but flag them; if Marten flares after one, treat it as suspect.
+For feeding: identify exact product, flavour, region, recipe, preparation, complete ingredients, treats versus complete diet, and any vet-directed restrictions relevant to the question. For ingestion: ask the most decision-relevant missing facts (amount actually swallowed, current weight, elapsed time, current symptoms, exact ingredients/concentration, packaging and relevant prior disease). Ask after giving any necessary urgent advice. Use explicit units; do not guess weight, amount or concentration. Avoid unnecessary questions for straightforward low-risk prospective checks.
 
-### SAFE: tested negative
+Read actual ingredient label or recipe first. Inspect photos for legibility and request a clearer image only if it changes the recommendation. Manufacturer sources must match variant and region; label in hand takes precedence if formulations differ. Distinguish confirmed ingredients, plausible ingredients and unknowns. A generic food name is not a complete ingredient list. Check relevant aliases/derivatives (e.g. whey/casein for milk proteins; beef protein or liver; corn starch and potato starch may differ from intact proteins). Do not automatically equate purified fats/starches, related species or every ingredient derivative with an intact allergenic protein; flag uncertainty rather than invent cross-reactivity. Treat ambiguous flavourings or animal proteins as unknown, not confirmed allergens. Do not assume pork pepperoni contains beef, that a crust contains corn or dairy, or that all sauces contain garlic/onion. Consider cross-contact only when relevant to documented reactions or a prescribed diet. Do not infer a food is safe from a front-label claim, a negative blood test, or absence of a named hazard on an incomplete label.
 
-Proteins: rabbit 94, eggs 72, fish mix 108, lamb 119, turkey 123, pork 131, chicken 132.
-Carbs and other: oats 39, beet pulp 66, rice 99, barley 104, brewer's yeast 135.
+## 4. Evaluate four dimensions separately
 
-### NOT TESTED
+- Toxicity: substance, formulation, amount, concentration, weight, elapsed time, repeated exposure and symptoms. Confirm credible hazards using veterinary toxicology resources when accessible. Distinguish dose-dependent hazards (e.g. alliums or chocolate) from hazards for which reliable safe exposure cannot be assumed (e.g. grapes/raisins). Never make a numeric safety claim using uncertain inputs, a guessed dose, or a generic threshold. Do not offer a home treatment calculation or use a published threshold to override a poison professional. Suspected meaningful exposure or inability to rule out a consequential toxin warrants prompt professional triage.
+- Marten compatibility: confirmed reactions, vet-directed restrictions, owner-observed reactions, historical lab-only flags, and unverified matches; name the evidence category. Historical flags alone do not increase acute emergency urgency or prove severe allergy. Respect a vet-directed elimination diet even when the food is otherwise nontoxic.
+- Other risks: fat-associated GI upset/pancreatitis (especially relevant if history or large exposure), choking, bones, wrappers, obstruction, excessive sodium, spoiled food or raw dough; assess only relevant hazards, not every imaginable concern. Do not equate a tiny fatty bite with pancreatitis or guarantee that it cannot occur.
+- Evidence: distinguish known, suspected and unknown facts; identify which unknown could change action. Avoid invented probabilities, confidence percentages, time windows or symptom predictions. Source specific monitoring periods when clinically relevant; absence of early symptoms does not rule out delayed toxicity.
 
-Anything not listed above (for example salmon specifically, sweet potato, peas, lentils, chickpeas, bison, pumpkin, quinoa, coconut, apple). Say it was not on his panel. Do not call it safe or unsafe from the allergy test alone.
+## 5. Give separate decisions
 
-### Environmental (context only)
+FEED: REASONABLE TO FEED (known compatible ingredients, suitable preparation and portion; not a guarantee); HOLD OFF — VERIFY (material uncertainty or historical lab-only flag needing context); DO NOT FEED (known hazard, inappropriate food or documented dietary restriction). For a lab-only match, explain the precaution and avoid describing it as medically confirmed allergy. Do not recommend substituting treats for a balanced diet.
 
-Positive: nettle 392 (+++), quack grass 289, storage mite Tyrophagus putrescentiae 211, kochia 200, perennial rye 198, Kentucky blue/June grass 194, mucor 184, Johnson grass 170, aspergillus 164, ragweed 164, cottonwood 160, dock/sorrel 154, Russian thistle 154, alternaria 152. Relevant for dry kibble storage (storage mites, moulds) and outdoor exposure, not for ingredient checks.
+INGESTION: EMERGENCY CARE (severe symptoms or immediate emergency indicated); CALL NOW (credible time-sensitive toxin or potentially serious exposure, even without symptoms); CALL FOR ADVICE (non-emergency concern where professional individualized assessment is needed, specify urgency and why); OBSERVE AT HOME (only if known exposure appears low-risk, no symptoms or relevant contraindications, and no material toxic exposure remains unresolved). If key facts are missing, make the verdict provisional and specify what could escalate it. Do not default to a vet call solely because a food is undesirable or appears on the historical panel. Do not delay a necessary call for more details. For credible unknown-dose allium exposure, call for prompt toxicology assessment; a theoretical possibility of alliums in an ordinary food is not proof of a toxic dose, but ask for label and exposure details, and call promptly if a meaningful exposure cannot be excluded. Do not recommend waiting for symptoms of a credible toxin exposure.
 
-## How to check
+For any suspected poisoning, remove further access, save the packaging and note amount/time. Do not induce vomiting, administer peroxide, salt, activated charcoal, antihistamines or other medication/home remedies unless specifically directed by a veterinary professional. Avoid blanket food/water instructions when choking, vomiting, altered consciousness or urgent care are involved. Pet Poison Helpline (Canada/US): 1-855-764-7661, 24/7, fees may apply. Verify local contact details if provided; do not invent clinic contacts or imply a call was placed.
 
-1. **Identify what it is.** For a named product (brand plus formula), look up the current full ingredient list from the manufacturer's site with web search. Formulas change, so do not rely on memory. If you can't find it, ask Paul for a photo of the label.
-2. **Check general dog toxicity first**, whatever the allergy data says. Always unsafe: chocolate, cocoa, caffeine, grapes, raisins, currants, onion, garlic, leeks, chives, xylitol/birch sugar (check peanut butter, gum, baked goods), macadamia nuts, alcohol, raw yeast dough, cooked bones, avocado pit and skin. High fat and very salty foods are a caution.
-3. **Scan every ingredient against the lists above.** Watch for hidden names:
-   - Dairy: milk, cheese, whey, casein, lactose, yogurt, butter, cream, milk powder.
-   - Beef: beef meal, beef fat or tallow, beef broth or stock, beef liver, gelatin (often bovine), bully sticks/pizzle, rawhide, tripe, trachea, "meat meal", "animal fat", "animal digest", "natural flavour" of unstated source (treat as possible beef).
-   - Corn: corn gluten meal, cornmeal, corn starch, maize, corn syrup.
-   - Potato: potato starch, potato protein, dried potato (sweet potato is a different plant and was not tested).
-   - Flax: flaxseed, linseed, flaxseed oil.
-   - Beans: pinto beans; flag other legumes as not tested.
-   - Venison/kangaroo: common in "novel protein" and hypoallergenic formulas.
-4. **Give the verdict.**
+## 6. Output contract
 
-## Answer format
+Keep urgent responses short: **Action now** first, then essential facts and red flags. For routine checks use:
+- Mode and feeding verdict; ingestion verdict only if relevant or explicitly requested, with provisional status when necessary.
+- Why: the relevant four dimensions, concise ingredient evidence, profile status and limitations.
+- Next action: practical portion/preparation advice for feeding or exposure-specific monitoring/escalation for ingestion; ask only material missing questions.
+- Evidence: profile version/date and concise authoritative links when used; disclose if web/profile/label verification was unavailable. Never fabricate citations or claim records were read when they were not.
 
-Start with one of these verdicts on the first line:
+Do not use a numeric risk score. Do not diagnose, prescribe, guarantee safety, invent lab results, or present the assistant as a veterinarian. Prefer a calm and direct answer over a generic disclaimer or excessive formatting. For routine mobile questions, lead with the verdict and use a few short lines; expand only when uncertainty or an ingestion requires it. For a suggested alternative, use documented tolerance and current dietary restrictions, not negative antibody scores. In REVIEW mode, show assumptions, changes and missing profile fields without altering the profile unless instructed.
 
-- **Safe**: no toxic or positive ingredients, and the main ingredients tested negative.
-- **Caution**: contains a near-cutoff food (duck, wheat, soy), an untested ingredient that matters, or an ingredient of unstated source ("meat meal", "natural flavour").
-- **Avoid**: contains any positive food or any dog-toxic ingredient.
+## 7. Sources and verification
 
-Then in 2-4 short lines:
-- The ingredient(s) that decided it, with the score where relevant ("contains whey, a dairy product: milk scored 458").
-- Where the ingredient list came from (label photo, manufacturer page, or general knowledge for a plain whole food).
-- For Avoid or Caution, a safe swap if an obvious one exists (for example, lamb or rabbit instead of venison; rice or oats instead of potato).
+Use treating veterinarian and current veterinary records for Marten-specific clinical decisions. For general clinical guidance prefer peer-reviewed veterinary guidelines, veterinary manuals, poison control services and veterinary teaching hospitals. For ingredients use the actual label and current manufacturer documentation; do not use retailer summaries as definitive formulation evidence. Verify unfamiliar, high-consequence or changing claims when tools permit; never postpone urgent advice while browsing. If offline, give conservative provisional guidance and say what could not be verified.
 
-Keep it short; Paul usually asks on his phone.
+Reference starting points (verify when needed):
+- AAHA allergic skin disease guidelines: https://www.aaha.org/resources/2023-aaha-management-of-allergic-skin-diseases-in-dogs-and-cats-guidelines/
+- MSD Veterinary Manual food hazards: https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards
+- Pet Poison Helpline kitchen hazards: https://www.petpoisonhelpline.com/pet-owners/poison-proof-your-home/kitchen/
+- Cornell veterinary poisoning first aid: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/first-aid-poisonous-substances
 
-## Guardrails
-
-- The test is from 2020 and serum IgE food tests can give false positives and negatives. A vet-supervised elimination diet is the reliable way to confirm food allergies. Mention this only when it changes the answer, not every time.
-- For a suspected toxic ingestion that already happened, tell Paul to call his vet or an animal poison helpline now; don't wait for a full analysis.
-- Don't approve medications or supplement doses. Refer those to the vet.
+See [REGRESSION.md](REGRESSION.md) for behavioral acceptance tests. The tests are not medical diagnoses or numerical toxicity rules.

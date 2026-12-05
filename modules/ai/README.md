@@ -498,18 +498,29 @@ name and its rows in `uploads.tsv` (delete it in the apps by hand).
 
 ## Marten food check
 
-`local/skills/marten-food-check/` answers "can Marten eat this?" for a food,
-treat, chew or dog food: it checks general dog toxicity, then every ingredient
-against his 2020 IDEXX allergy panel, and gives Safe, Caution or Avoid. The
-panel scores are in `SKILL.md` and public on the GitHub mirror; the vet clinic
-and city are left out.
+`local/skills/marten-food-check/` checks feeding suitability and accidental
+ingestion separately. It prioritizes canine toxicity and current veterinary
+instructions, treats historical serum panel flags as precautions rather than
+confirmed allergies, and handles simulations without recording incidents.
+`REGRESSION.md` contains the acceptance tests.
 
-It is also a phone skill: the account copies in Claude, ChatGPT and Gemini
-are what Claude Desktop and the phone apps use. This folder is the source:
-after changing `SKILL.md` here and switching, upload it again with
-`skillpush marten-food-check` (see "Your skills on your phone"). Claude Code
-lists both Claude copies (the synced one and this one); `skillpush` and
-`aiaudit`'s `content_sha` column show when they differ.
+Keep Marten's profile outside nixcfg and the Nix store, at
+`~/.local/share/marten-food-check/profile.md` on each laptop. Copy or sync it
+privately; don't commit it. The old panel was public in Git history: removing
+it here does not erase earlier commits. Without the profile, the skill gives
+general dog guidance and states that Marten-specific compatibility is unknown.
+
+It is also a phone skill: after changing the skill and switching, run
+`skillpush marten-food-check` and upload that zip (see "Your skills on your
+phone"). Supply the private `profile.md` as a private project or chat
+attachment in each app. Alternatively, for a personal account-only copy,
+include `profile.md` in the skill folder before zipping it outside the repo.
+Never upload this personalized copy to a shared workspace or public library.
+The built zip excludes the profile. `uploads.tsv` records the built skill
+version, not the separately maintained profile. An account copy with an extra
+private file will differ from the built copy in `skillpush` and `aiaudit`;
+check the instructions and profile separately rather than treating that
+comparison as a match. Run the regression cases before recording uploads.
 
 ## Undo
 
