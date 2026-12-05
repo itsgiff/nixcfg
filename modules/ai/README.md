@@ -20,7 +20,7 @@ command.
 | `mcp.nix` | MCP servers for Claude Code: `nixos` (option and package search) and `playwright` (a browser) |
 | `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
 | `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/` |
-| `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, and `skills/voice/`, your writing voice (see "Your writing voice" below) |
+| `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, `skills/voice/`, your writing voice (see "Your writing voice" below), and `skills/marten-food-check/` (see "Marten food check" below) |
 
 Plugins and MCP servers are passed by the `claude` command's wrapper
 (`--plugin-dir`), so they apply to Claude Code started with `claude`. Claude
@@ -452,6 +452,20 @@ and keys only exist after the first switch, so clone it by hand after that.
 
 claude.ai, ChatGPT and Gemini don't read these files. Paste `SKILL.md` (or a
 short version of it) into each one's custom instructions by hand.
+
+## Marten food check
+
+`local/skills/marten-food-check/` answers "can Marten eat this?" for a food,
+treat, chew or dog food: it checks general dog toxicity, then every ingredient
+against his 2020 IDEXX allergy panel, and gives Safe, Caution or Avoid. The
+panel scores are in `SKILL.md` and public on the GitHub mirror; the vet clinic
+and city are left out.
+
+The same skill is also a claude.ai account skill, which is the copy Claude
+Desktop, claude.ai and the phone use. This folder is the source: after
+changing `SKILL.md` here, upload it to claude.ai again (Settings, then
+Capabilities, then Skills) so the two stay the same. Claude Code lists both copies (the synced
+one and this one); `aiaudit`'s `content_sha` column shows when they differ.
 
 ## Undo
 
