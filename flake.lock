@@ -29,11 +29,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796260526,
-        "narHash": "sha256-Z7WhwRNzdtcXTm/76EsmI0Z1KOSSeWuZtCemPtv5nuw=",
+        "lastModified": 1796414499,
+        "narHash": "sha256-FY2vTkyG1L+PPAJKcDoBJHtKRPUSk6D642BSVqLA2X0=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "c697e42c4bd50f7cb211cfb607a538dade1f050b",
+        "rev": "1d5632bc351b8adf13b8f04ca828da77ca5a9011",
         "type": "github"
       },
       "original": {
@@ -50,11 +50,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796260909,
-        "narHash": "sha256-WUtH7li+hVuxTMNzpdDsXj88pgcJwsGfRNhiQGLXPHI=",
+        "lastModified": 1796432899,
+        "narHash": "sha256-8H1v3Tl8BsyrU9yt/Uf+mDAg0/rHJPpwBGWdlXySurQ=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "62aafc662269785f4e148a58cb177c3d96c1cd2a",
+        "rev": "41d9fa43c0964ce572396c2855efea4584a036e0",
         "type": "github"
       },
       "original": {
@@ -66,11 +66,11 @@
     "claude-plugins-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1796246889,
-        "narHash": "sha256-76urMvBlI2hip2604+HeX6rhKWESXZ7XYnXPHsWEZNU=",
+        "lastModified": 1796429581,
+        "narHash": "sha256-jAEvJ2Y//KgihkgK2KyQvvUqFBhuwa3VrRlS4cV/T7I=",
         "owner": "anthropics",
         "repo": "claude-plugins-official",
-        "rev": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+        "rev": "0222014ee4c005916dd3662a736fa3d0409b89ab",
         "type": "github"
       },
       "original": {
@@ -85,11 +85,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796270239,
-        "narHash": "sha256-oaOzmQ1I22sATtQ6hwyNyaQ1NomeHV8iGM6aeK8ENTM=",
+        "lastModified": 1796409568,
+        "narHash": "sha256-OWtVtHJ06QT7ILkpB7xSncAVseOQpHHH0hir7/f1dfk=",
         "owner": "ilysenko",
         "repo": "codex-desktop-linux",
-        "rev": "9d701dc6e26545de0395300a27ddaff3587bf8e3",
+        "rev": "528e045f7a8b4aaab060b14411e0d949f074ee3c",
         "type": "github"
       },
       "original": {
@@ -208,11 +208,11 @@
     "knowledge-work-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1796162830,
-        "narHash": "sha256-9T1ik45/OzS8QQagHMoL8rnAuayQCTcdW5i45BJvSRs=",
+        "lastModified": 1796303859,
+        "narHash": "sha256-fBvLQ8gdHokhZLRGC3roWO1jk2JndAMUsXCTi8jkIsQ=",
         "owner": "anthropics",
         "repo": "knowledge-work-plugins",
-        "rev": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
+        "rev": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
         "type": "github"
       },
       "original": {
@@ -224,11 +224,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796296914,
-        "narHash": "sha256-AmSVBfUxTns5aZ5ZnlJcKlmaGFU3GhNCLSutzwdy2Ag=",
+        "lastModified": 1796415126,
+        "narHash": "sha256-mdL7fHxpnChjBxbqMhaVFLDOl2fFvxrkH5nudCISols=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "12634f63ac25e60a32869116a6e3c06032cf1e17",
+        "rev": "72188b29f453b07d5759c56e303e1542cb1cea92",
         "type": "github"
       },
       "original": {
@@ -421,11 +421,11 @@
     "vercel-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796282773,
-        "narHash": "sha256-cExRtoVK3OoIO6b/Sual1U69ZlMXe/XhNabgqzpaX/s=",
+        "lastModified": 1796354856,
+        "narHash": "sha256-OE85DVorVd1lBySKZRdpucMp06Y913iPmAyAVjVXe5Y=",
         "owner": "vercel-labs",
         "repo": "skills",
-        "rev": "48b26c69ffee94fe2208b77230204f5200d76a80",
+        "rev": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
         "type": "github"
       },
       "original": {
