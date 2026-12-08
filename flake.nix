@@ -2,16 +2,16 @@
   description = "Unified Nix configurations for x1 (NixOS) and macbook (macOS)";
 
   inputs = {
-    # Update to nixos-26.05 - updated on 09/17/26 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # Release 26.11 (from 26.05 in Dec 2026); home-manager and nix-darwin track the same release
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -50,8 +50,6 @@ its own track only once it has three or more items.
 
 - [AI] skilldiff: read upstream skill changes after a flake update — both
 - [Core] Weekly flake update on a branch, with a summary of what changed — both
-- [Core] Move to the 26.11 releases once they're stable — both
-- [Core] VS Code 1.122+ once the ripgrep fix reaches nixos-26.05 (a daily watch reports it) — both
 - [Core] Orin: what it needs from nixcfg, e.g. a host module — both (becomes its own track at three items)
 - [AI] second-opinion skill (Trail of Bits), as-is: Codex reviews a diff; needs the newer Codex above — both
 - [AI] Ponytail plugin and design-md skill (drafted Nov 26, never applied) — both

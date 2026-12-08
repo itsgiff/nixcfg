@@ -4,8 +4,8 @@ Declarative Nix configuration for my two machines, built from one flake with Hom
 
 | Host | Machine | System | Platform |
 |---|---|---|---|
-| `x1` | Lenovo ThinkPad X1 Carbon Gen 11 | NixOS 26.05, GNOME | `x86_64-linux` |
-| `macbook` | MacBook | nix-darwin 26.05 on Determinate Nix | `aarch64-darwin` |
+| `x1` | Lenovo ThinkPad X1 Carbon Gen 11 | NixOS 26.11, GNOME | `x86_64-linux` |
+| `macbook` | MacBook | nix-darwin 26.11 on Determinate Nix | `aarch64-darwin` |
 
 User `paul` on both, with fish as the login shell.
 
@@ -73,7 +73,7 @@ User `paul` on both, with fish as the login shell.
 
 ## How it fits together
 
-- **Inputs:** nixpkgs `nixos-26.05`, home-manager `release-26.05`, nix-darwin `nix-darwin-26.05`, `claude-code-nix` (Claude Code on both machines, installed by `modules/ai/claude-code.nix`), the Claude Code plugin sources `claude-plugins-official`, `knowledge-work-plugins` and `superpowers`, the skill sources `emilkowalski-skills`, `founder-skill`, `vercel-skills`, `nix-skills`, `mattpocock-skills` and `openai-skills` (plain sources, `flake = false`), `claude-desktop` (Claude Desktop on the x1), `codex-desktop` (the ChatGPT app with Codex on the x1) and `antigravity-nix` (Google Antigravity on the x1).
+- **Inputs:** nixpkgs `nixos-26.11`, home-manager `release-26.11`, nix-darwin `nix-darwin-26.11`, `claude-code-nix` (Claude Code on both machines, installed by `modules/ai/claude-code.nix`), the Claude Code plugin sources `claude-plugins-official`, `knowledge-work-plugins` and `superpowers`, the skill sources `emilkowalski-skills`, `founder-skill`, `vercel-skills`, `nix-skills`, `mattpocock-skills` and `openai-skills` (plain sources, `flake = false`), `claude-desktop` (Claude Desktop on the x1), `codex-desktop` (the ChatGPT app with Codex on the x1) and `antigravity-nix` (Google Antigravity on the x1).
 - **Outputs:** `nixosConfigurations.x1` and `darwinConfigurations.macbook`.
 - **Home Manager is integrated**, not standalone. It runs as part of every system switch (`useGlobalPkgs`, `useUserPackages`). There is no `home-manager` command and no `homeConfigurations` output; rollbacks go through system generations.
 - User packages land in `/etc/profiles/per-user/paul/bin`.
