@@ -7,7 +7,7 @@
 
 let
   # Define platform-specific content
-  isMacOS = pkgs.stdenv.isDarwin;
+  isMacOS = pkgs.stdenv.hostPlatform.isDarwin;
 in {
   # Common Fish Shell configuration
   programs.fish = {

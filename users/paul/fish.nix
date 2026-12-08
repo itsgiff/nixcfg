@@ -6,7 +6,7 @@
 
 let
   # Define platform-specific content
-  isMacOS = pkgs.stdenv.isDarwin;
+  isMacOS = pkgs.stdenv.hostPlatform.isDarwin;
   rebuild = if isMacOS then "sudo darwin-rebuild" else "sudo nixos-rebuild";
 in {
   # Import the common fish configuration

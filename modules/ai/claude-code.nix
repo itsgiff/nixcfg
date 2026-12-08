@@ -44,15 +44,16 @@
       ];
     };
 
-    plugins = [
-      "${inputs.claude-plugins-official}/plugins/code-review"
-      "${inputs.claude-plugins-official}/plugins/frontend-design"
-      "${inputs.claude-plugins-official}/plugins/skill-creator"
-      "${inputs.claude-plugins-official}/plugins/claude-code-setup"
-      "${inputs.claude-plugins-official}/plugins/claude-md-management"
-      "${inputs.superpowers}"                     # obra/superpowers (listed in claude-plugins-official)
-      "${inputs.knowledge-work-plugins}/sales"
-    ];
+    # Named, so each plugin's directory keeps a stable name across updates
+    plugins = {
+      code-review = "${inputs.claude-plugins-official}/plugins/code-review";
+      frontend-design = "${inputs.claude-plugins-official}/plugins/frontend-design";
+      skill-creator = "${inputs.claude-plugins-official}/plugins/skill-creator";
+      claude-code-setup = "${inputs.claude-plugins-official}/plugins/claude-code-setup";
+      claude-md-management = "${inputs.claude-plugins-official}/plugins/claude-md-management";
+      superpowers = "${inputs.superpowers}";       # obra/superpowers (listed in claude-plugins-official)
+      sales = "${inputs.knowledge-work-plugins}/sales";
+    };
   };
 
   home.activation.claudeCodeUrlHandler = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (

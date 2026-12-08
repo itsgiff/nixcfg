@@ -88,7 +88,7 @@ let
   skillpush = pkgs.writeShellApplication {
     name = "skillpush";
     runtimeInputs = with pkgs; [ coreutils diffutils findutils gawk ]
-      ++ lib.optional pkgs.stdenv.isLinux xdg-utils;
+      ++ lib.optional pkgs.stdenv.hostPlatform.isLinux xdg-utils;
     text = builtins.readFile ./skillpush.sh;
   };
 in

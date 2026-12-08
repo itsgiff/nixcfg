@@ -125,7 +125,7 @@
         []
         
         # Linux-specific directories
-        (lib.mkIf pkgs.stdenv.isLinux [
+        (lib.mkIf pkgs.stdenv.hostPlatform.isLinux [
           "/mnt/files/Google Drive/Projects/pull-request-coffee/operations"
           "/mnt/data/infrastructure"
           "/mnt/data/run"
@@ -137,7 +137,7 @@
         ])
         
         # macOS-specific directories
-        (lib.mkIf pkgs.stdenv.isDarwin [
+        (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin [
              # Add macOS paths that need safe.directory here
         ])
       ];
