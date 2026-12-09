@@ -8,6 +8,7 @@
   imports = [ 
     ./hardware-configuration.nix
     ../../modules/nixos/nfs.nix
+    ../../modules/nixos/backup.nix
   ];
 
   # Bootloader configuration

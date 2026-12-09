@@ -53,7 +53,8 @@ User `paul` on both, with fish as the login shell.
 │   │   ├── desktop.nix           #   Environment variables
 │   │   └── homebrew.nix          #   Homebrew brews, casks, App Store apps, PATH
 │   ├── nixos/
-│   │   └── nfs.nix               # NFS automounts from the Synology (10.10.1.50)
+│   │   ├── nfs.nix               # NFS automounts from the Synology (10.10.1.50)
+│   │   └── backup.nix            # x1: daily restic backup of keys, sign-ins and your files to the Synology
 │   ├── fastfetch.nix             # Home Manager modules, shared by both hosts:
 │   ├── fish.nix                  #   fish settings and the nix* aliases
 │   ├── git.nix                   #   git identity, aliases and settings
@@ -133,6 +134,7 @@ No output means the system is unchanged.
 
 ## x1 notes
 
+- **Backups:** `modules/nixos/backup.nix` runs restic every day. It backs up the files nixcfg can't rebuild (`~/.ssh`, `~/.gnupg`, `~/.config/gh`, `~/.terraform.d`, the GNOME keyring, `~/Documents`, `~/src` and the WireGuard tunnel in `/etc/NetworkManager`) to `/mnt/backups/x1/restic` on the Synology. The password lives in `/etc/restic/password`, outside the repo, with a copy in Bitwarden; without it the backup can't be read. Runs need the home network or the VPN; a missed day is retried the next day. `sudo restic-x1 snapshots` lists backups, and `sudo restic-x1 restore latest --target /tmp/restore --include /home/paul/.ssh` brings files back.
 - **GNOME settings are declared** in `hosts/x1/gnome.nix`. A setting changed by hand in GNOME is put back on the next switch, so change it there instead. To find the key a toggle writes, run `dconf watch /`, change it, and read the printed key.
 - **Default apps** (`xdg.mimeApps`) and **Files sidebar bookmarks** are declared in `hosts/x1/home.nix`; GNOME Settings and Files can't change them any more.
 - **Yogurt** isn't in nixpkgs, so `hosts/x1/yogurt.nix` wraps its release AppImage. To update it, bump `version`, set `hash = lib.fakeHash`, build, and copy the real hash from the error. A weekly user timer (Monday mornings, `yogurt-update-check` in `hosts/x1/home.nix`) sends a GNOME notification when GitHub has a newer release; run it by hand with `systemctl --user start yogurt-update-check`.
