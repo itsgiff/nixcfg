@@ -25,7 +25,9 @@ curl -L https://raw.githubusercontent.com/itsgiff/nixcfg/main/scripts/nixinit.sh
 - Enables nix flake experimental features
 - Applies the flake configuration for the specified host
 - Provides specialized handling for macOS
+- On NixOS, after the first switch: offers to copy the SSH keys from the Synology (`/mnt/data/ssh-keys`), then clones `~/.voice` from Gitea; on macOS it prints those steps
 - Optionally installs oh-my-fish with the edan theme
+- Ends with how to restore the rest (restic on the x1) and points to `restorecheck`
 
 ### Security Note:
 
@@ -50,8 +52,9 @@ chmod +x nixinit.sh
 | drop a half-finished prefwatch | `prefwatch reset` |
 | list apps and settings nixcfg doesn't declare yet | `macaudit` (add `--login-items` for login items) |
 | list AI clients, their config and skills | `aiaudit` |
+| check that a restore would work (keys, `~/.voice`, Time Machine) | `restorecheck` |
 
-`prefwatch`, `macaudit` and `aiaudit` are fish functions from `users/paul/fish.nix` that run the scripts below.
+`prefwatch`, `macaudit`, `aiaudit` and `restorecheck` are fish functions from `users/paul/fish.nix` that run the scripts below.
 
 ## Quick reference (x1)
 
@@ -60,8 +63,9 @@ chmod +x nixinit.sh
 | find what a GNOME setting I'm about to change writes | `dconf watch /`, change it, read the key, Ctrl-C |
 | list GNOME settings, apps and dotfiles nixcfg doesn't declare yet | `x1audit` |
 | list AI clients, their config and skills | `aiaudit` |
+| check that a restore would work (keys, `~/.voice`, restic) | `restorecheck` |
 
-`x1audit` and `aiaudit` are fish functions from `users/paul/fish.nix` that run `x1-audit.sh` and `ai-audit.sh`.
+`x1audit`, `aiaudit` and `restorecheck` are fish functions from `users/paul/fish.nix` that run `x1-audit.sh`, `ai-audit.sh` and `restore-check.sh`.
 
 ## mac-audit.sh (macbook)
 
@@ -139,4 +143,19 @@ read, and values under `env` / `headers` or with key-like names are printed as
 
 ```bash
 bash ~/.nixcfg/scripts/ai-audit.sh    # report in ~/nixcfg-ai-audit-<host>-<date>/ and a .tgz next to it
+```
+
+## restore-check.sh (both)
+
+Read-only check of the files nixcfg relies on but can't rebuild. It lists every
+`IdentityFile` in `~/.ssh/config` (from `modules/ssh.nix`) and flags missing
+keys or ones others can read, shows whether `~/.nixcfg` and `~/.voice` are
+cloned, clean and pushed, tries `ssh gitea`, and checks the backup: the restic
+timer, its last run and `/etc/restic/password` on the x1 (through `sudo -n`),
+the Time Machine destination and latest backup on the Mac. It ends with what
+Bitwarden should hold. Exits 1 if anything is MISSING; never prints a key or
+password.
+
+```bash
+restorecheck                          # or: bash ~/.nixcfg/scripts/restore-check.sh
 ```

@@ -66,10 +66,11 @@ User `paul` on both, with fish as the login shell.
 │   ├── defaults-watch.sh         # Mac: find the defaults key a settings toggle writes
 │   ├── x1-audit.sh               # x1: list GNOME settings, apps and dotfiles nixcfg doesn't declare yet
 │   ├── ai-audit.sh               # Both: list AI clients, their config folders, MCP servers, skills and context budget
+│   ├── restore-check.sh          # Both: check SSH keys, ~/.voice and backups a restore would need
 │   └── README.md
 └── users/paul/
     ├── home.nix                  # Shared Home Manager config; imports hosts/<host>/home.nix
-    └── fish.nix                  # User aliases and the fullUpdate, prefwatch, macaudit, x1audit and aiaudit functions
+    └── fish.nix                  # User aliases and the fullUpdate, prefwatch, macaudit, x1audit, aiaudit and restorecheck functions
 ```
 
 ## How it fits together
@@ -100,6 +101,7 @@ The fish aliases are defined in `modules/fish.nix` and `users/paul/fish.nix`, an
 | `macaudit` / `x1audit` | List what this machine has that nixcfg doesn't declare yet (see `scripts/README.md`) |
 | `skillpush` | Show which phone skills (`voice`, `marten-food-check`) are out of date in the Claude, ChatGPT and Gemini apps; `skillpush <skill>` gives you the zip to upload, `skillpush --done <skill>` records it (see `modules/ai/README.md`) |
 | `aiaudit` | List AI clients (Claude Code, Codex, Claude Desktop, ChatGPT, Perplexity, …), their config and every skill on this machine, and the context the loaded skills cost each session |
+| `restorecheck` | Check what a restore would need that nixcfg can't rebuild: the SSH keys `modules/ssh.nix` names, `~/.voice`, unpushed work, and this machine's backup (restic on the x1, Time Machine on the Mac) |
 
 ### Making a change
 
@@ -162,6 +164,19 @@ curl -L https://raw.githubusercontent.com/itsgiff/nixcfg/main/scripts/nixinit.sh
 ```
 
 The script accepts only `x1` or `macbook` as the hostname. On NixOS it clones the repo and applies the flake; on macOS it clones the repo and stops, because Determinate Nix and nix-darwin have to be installed first. See `scripts/README.md`.
+
+### Restoring what nixcfg can't rebuild
+
+nixcfg rebuilds the system, but some files live outside the repo and come back from elsewhere:
+
+| What | Where it comes back from |
+|---|---|
+| SSH keys (`~/.ssh/admin`, `infra`, `personal`, `services`) | x1: the Synology's `data/ssh-keys` (`nixinit.sh` offers to copy them) or restic; Mac: Time Machine; both: Bitwarden |
+| `~/.voice` | Gitea (`nixinit.sh` clones it once the keys are in place) |
+| GPG, sign-ins, GNOME keyring, WireGuard, `~/Documents`, `~/src` | x1: `sudo restic-x1 restore latest --target /` after putting `/etc/restic/password` back from Bitwarden; Mac: Time Machine |
+| App state (`~/.claude.json`, `~/.codex`, sessions) | Sign in again |
+
+Run `restorecheck` afterwards (and now and then) to see what's still missing. Bitwarden holds the copy that works when the Synology can't be reached: the SSH keys, the WireGuard config and the restic password.
 
 ## Leave alone
 

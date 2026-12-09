@@ -137,4 +137,11 @@ in {
     description = "List AI clients, their config and skills on this machine";
     body = "bash ~/.nixcfg/scripts/ai-audit.sh $argv";
   };
+
+  # restorecheck (both): check the files nixcfg relies on but can't rebuild
+  # (SSH keys, ~/.voice, unpushed work) and this machine's backup.
+  programs.fish.functions.restorecheck = {
+    description = "Check SSH keys, ~/.voice and backups that a restore would need";
+    body = "bash ~/.nixcfg/scripts/restore-check.sh $argv";
+  };
 }

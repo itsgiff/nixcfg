@@ -119,6 +119,53 @@ apply_flake() {
   sudo nixos-rebuild switch --flake ".#$hostname"
 }
 
+# Restore the SSH keys modules/ssh.nix names (~/.ssh/admin, infra, personal,
+# services). The gitea key unlocks everything else (nixcfg pushes, ~/.voice).
+# On the x1 the master copy is on the Synology (/mnt/data/ssh-keys, mounted by
+# the flake's nfs.nix) and the restic backup has them too; Bitwarden is the
+# copy that works when neither Synology is reachable.
+restore_ssh_keys() {
+  if [[ -f "$HOME/.ssh/infra/infra_gitea_ed25519" ]]; then
+    echo "SSH keys already in place. Skipping."
+    return
+  fi
+  local src=/mnt/data/ssh-keys
+  if [[ -d "$src/infra" ]]; then
+    read -r -p "Copy SSH keys from the Synology ($src)? [y/N]: " confirm < /dev/tty
+    if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
+      mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+      for d in admin infra personal services; do
+        [[ -d "$src/$d" ]] && cp -R "$src/$d" "$HOME/.ssh/"
+      done
+      # Synology thumbnail folders, then owner-only permissions
+      find "$HOME/.ssh" -name '@eaDir' -prune -exec rm -rf {} +
+      find "$HOME/.ssh" -type d -exec chmod 700 {} +
+      find "$HOME/.ssh" -type f ! -name '*.pub' -exec chmod 600 {} +
+      echo "SSH keys copied."
+      return
+    fi
+  fi
+  echo "Restore ~/.ssh/admin, infra, personal and services from Bitwarden"
+  echo "(or the Synology's data/ssh-keys share), then run: restorecheck"
+}
+
+# Clone the private voice samples (gitea:paul/voice-samples) to ~/.voice.
+# Needs the gitea key and the ~/.ssh/config Home Manager writes on the first
+# switch, and the home network or the VPN.
+clone_voice() {
+  if [[ -d "$HOME/.voice/.git" ]]; then
+    echo "~/.voice already cloned. Skipping."
+    return
+  fi
+  if [[ -f "$HOME/.ssh/infra/infra_gitea_ed25519" && -f "$HOME/.ssh/config" ]] \
+     && git clone gitea:paul/voice-samples.git "$HOME/.voice"; then
+    echo "~/.voice cloned."
+  else
+    echo "Couldn't clone ~/.voice yet. Once the keys are in place and Gitea is"
+    echo "reachable: git clone gitea:paul/voice-samples.git ~/.voice"
+  fi
+}
+
 # Initialize fish shell enhancements (optional)
 setup_fish() {
   read -r -p "Would you like to set up fish shell enhancements? [y/N]: " setup_fish_confirm < /dev/tty
@@ -157,9 +204,15 @@ main() {
   # Apply flake for NixOS systems (macOS will need nix-darwin install first)
   if [[ "$hostname" != "macbook" ]]; then
     apply_flake "$hostname"
+    # Files nixcfg relies on but can't rebuild (see restorecheck)
+    restore_ssh_keys
+    clone_voice
   else
     echo "For macOS, please follow the nix-darwin installation steps before applying the flake."
     echo "See: https://github.com/nix-darwin/nix-darwin"
+    echo "After the first switch: restore ~/.ssh from Time Machine or Bitwarden,"
+    echo "clone ~/.voice (git clone gitea:paul/voice-samples.git ~/.voice), turn on"
+    echo "Time Machine, then run: restorecheck"
   fi
   
   # Optional setup
@@ -170,6 +223,12 @@ main() {
   
   echo ""
   echo "You may need to restart your system or login again for all changes to take effect."
+  if [[ "$hostname" != "macbook" ]]; then
+    echo "To bring back the rest (GPG, sign-ins, keyring, WireGuard, Documents, src):"
+    echo "restore /etc/restic/password from Bitwarden, then"
+    echo "  sudo restic-x1 restore latest --target /"
+  fi
+  echo "Check what's still missing with: restorecheck"
 }
 
 # Run main function
