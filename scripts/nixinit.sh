@@ -210,9 +210,8 @@ main() {
   else
     echo "For macOS, please follow the nix-darwin installation steps before applying the flake."
     echo "See: https://github.com/nix-darwin/nix-darwin"
-    echo "After the first switch: restore ~/.ssh from Time Machine or Bitwarden,"
-    echo "clone ~/.voice (git clone gitea:paul/voice-samples.git ~/.voice), turn on"
-    echo "Time Machine, then run: restorecheck"
+    echo "After the first switch: restore ~/.ssh from Bitwarden, clone ~/.voice"
+    echo "(git clone gitea:paul/voice-samples.git ~/.voice), then run: restorecheck"
   fi
   
   # Optional setup

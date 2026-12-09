@@ -3,7 +3,7 @@
 # Read-only check of the files nixcfg relies on but can't rebuild, because
 # they live outside the repo: the SSH keys named in ~/.ssh/config
 # (modules/ssh.nix), the ~/.voice clone, unpushed work in ~/.nixcfg, and this
-# machine's backup (restic on the x1, Time Machine on the Mac). Run it after
+# x1's restic backup. Run it after
 # a fresh install, and now and then to make sure a restore would work.
 #
 # Usage: scripts/restore-check.sh   (fish: restorecheck)
@@ -57,16 +57,8 @@ else
   warn "ssh gitea: not reachable or key refused"
 fi
 
-echo "== Backup"
-if [ "$(uname -s)" = Darwin ]; then
-  if tmutil destinationinfo 2>/dev/null | grep -q '^Name'; then
-    ok "Time Machine destination: $(tmutil destinationinfo | awk -F': ' '/^Name/{print $2; exit}')"
-    latest=$(tmutil latestbackup 2>/dev/null | tail -1)
-    if [ -n "$latest" ]; then ok "latest backup: $(basename "$latest")"; else warn "no Time Machine backup reachable right now"; fi
-  else
-    miss "Time Machine has no destination (System Settings > General > Time Machine)"
-  fi
-else
+if [ "$(uname -s)" != Darwin ]; then
+  echo "== Backup"
   if systemctl is-active --quiet restic-backups-x1.timer 2>/dev/null; then
     ok "restic-backups-x1.timer is active"
     last=$(systemctl show -p ExecMainExitTimestamp --value restic-backups-x1.service 2>/dev/null)

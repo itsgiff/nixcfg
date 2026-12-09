@@ -101,7 +101,7 @@ The fish aliases are defined in `modules/fish.nix` and `users/paul/fish.nix`, an
 | `macaudit` / `x1audit` | List what this machine has that nixcfg doesn't declare yet (see `scripts/README.md`) |
 | `skillpush` | Show which phone skills (`voice`, `marten-food-check`) are out of date in the Claude, ChatGPT and Gemini apps; `skillpush <skill>` gives you the zip to upload, `skillpush --done <skill>` records it (see `modules/ai/README.md`) |
 | `aiaudit` | List AI clients (Claude Code, Codex, Claude Desktop, ChatGPT, Perplexity, …), their config and every skill on this machine, and the context the loaded skills cost each session |
-| `restorecheck` | Check what a restore would need that nixcfg can't rebuild: the SSH keys `modules/ssh.nix` names, `~/.voice`, unpushed work, and this machine's backup (restic on the x1, Time Machine on the Mac) |
+| `restorecheck` | Check what a restore would need that nixcfg can't rebuild: the SSH keys `modules/ssh.nix` names, `~/.voice`, unpushed work, and the x1's restic backup |
 
 ### Making a change
 
@@ -171,9 +171,9 @@ nixcfg rebuilds the system, but some files live outside the repo and come back f
 
 | What | Where it comes back from |
 |---|---|
-| SSH keys (`~/.ssh/admin`, `infra`, `personal`, `services`) | x1: the Synology's `data/ssh-keys` (`nixinit.sh` offers to copy them) or restic; Mac: Time Machine; both: Bitwarden |
+| SSH keys (`~/.ssh/admin`, `infra`, `personal`, `services`) | x1: the Synology's `data/ssh-keys` (`nixinit.sh` offers to copy them) or restic; both: Bitwarden |
 | `~/.voice` | Gitea (`nixinit.sh` clones it once the keys are in place) |
-| GPG, sign-ins, GNOME keyring, WireGuard, `~/Documents`, `~/src` | x1: `sudo restic-x1 restore latest --target /` after putting `/etc/restic/password` back from Bitwarden; Mac: Time Machine |
+| GPG, sign-ins, GNOME keyring, WireGuard, `~/Documents`, `~/src` | x1: `sudo restic-x1 restore latest --target /` after putting `/etc/restic/password` back from Bitwarden |
 | App state (`~/.claude.json`, `~/.codex`, sessions) | Sign in again |
 
 Run `restorecheck` afterwards (and now and then) to see what's still missing. Bitwarden holds the copy that works when the Synology can't be reached: the SSH keys, the WireGuard config and the restic password.

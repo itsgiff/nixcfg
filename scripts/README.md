@@ -52,7 +52,7 @@ chmod +x nixinit.sh
 | drop a half-finished prefwatch | `prefwatch reset` |
 | list apps and settings nixcfg doesn't declare yet | `macaudit` (add `--login-items` for login items) |
 | list AI clients, their config and skills | `aiaudit` |
-| check that a restore would work (keys, `~/.voice`, Time Machine) | `restorecheck` |
+| check that a restore would work (keys, `~/.voice`) | `restorecheck` |
 
 `prefwatch`, `macaudit`, `aiaudit` and `restorecheck` are fish functions from `users/paul/fish.nix` that run the scripts below.
 
@@ -151,8 +151,7 @@ Read-only check of the files nixcfg relies on but can't rebuild. It lists every
 `IdentityFile` in `~/.ssh/config` (from `modules/ssh.nix`) and flags missing
 keys or ones others can read, shows whether `~/.nixcfg` and `~/.voice` are
 cloned, clean and pushed, tries `ssh gitea`, and checks the backup: the restic
-timer, its last run and `/etc/restic/password` on the x1 (through `sudo -n`),
-the Time Machine destination and latest backup on the Mac. It ends with what
+timer, its last run and `/etc/restic/password` on the x1 (through `sudo -n`). It ends with what
 Bitwarden should hold. Exits 1 if anything is MISSING; never prints a key or
 password.
 

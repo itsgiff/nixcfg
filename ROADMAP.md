@@ -41,7 +41,7 @@ its own track only once it has three or more items.
 - [Hosts] x1 catch-up (Dec 9): clone ~/.voice, pull and switch the Nov 27 – Dec 2 AI changes,
   check `codex --version` and the skill links, then the audit leftovers
   (.config/backup, gtk-3.0/settings.ini, stale GNOME extension entries) — x1
-- [Resilience] Finish the restore plan for files outside nixcfg: x1 restic and Mac Time Machine to the Synology; nixinit restores SSH keys and ~/.voice — both
+- [Resilience] Finish the restore plan for files outside nixcfg: x1 restic to the Synology; nixinit restores SSH keys and ~/.voice — both
 - [AI] Pin a Codex newer than 0.92, which unblocks second-opinion — both
 - [Core] Check gate before push: `nix flake check` and both systems evaluate (pre-push hook or Gitea action) — both
 - [Core] Secrets: record adopt or skip for nix-secrets (evaluated Nov 24) — both
