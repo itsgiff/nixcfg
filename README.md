@@ -45,6 +45,7 @@ User `paul` on both, with fish as the login shell.
 │   │   │   ├── AGENTS.md         #     Standing instructions for every session: ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md
 │   │   │   ├── uploads.tsv       #     Which version of each phone skill is uploaded to Claude, ChatGPT and Gemini
 │   │   │   └── skills/
+│   │   │       ├── hindepoint*/  #     Hindepoint role skills: house rules plus CEO, CMO, CRO, product management, consulting
 │   │   │       ├── nixcfg/       #     House rules for agents working on this repo (patches only, checks, gotchas)
 │   │   │       └── voice/        #     Paul's writing voice: core rules plus offers, letters, career, texts (samples stay private in ~/.voice)
 │   │   └── README.md             #   How to add or remove MCP servers, skills, plugins, agents and commands
@@ -80,7 +81,7 @@ User `paul` on both, with fish as the login shell.
 - **Home Manager is integrated**, not standalone. It runs as part of every system switch (`useGlobalPkgs`, `useUserPackages`). There is no `home-manager` command and no `homeConfigurations` output; rollbacks go through system generations.
 - User packages land in `/etc/profiles/per-user/paul/bin`.
 - `users/paul/home.nix` imports `hosts/<hostname>/home.nix` through the `hostname` special argument, so per-machine user settings live next to that machine's system config.
-- **AI tools:** Claude Code and the Codex CLI are installed through `modules/ai/`. Claude Code also gets a browser it can drive, the Playwright MCP server from nixpkgs with its own Chromium. To add or remove an MCP server, skill, plugin, agent or slash command, follow `modules/ai/README.md`. Account-level skills, connectors and ChatGPT plugins stay in the apps; your own phone skills (`voice`, `marten-food-check`) are uploaded to them from zips nixcfg builds, and a switch warns until each upload is recorded.
+- **AI tools:** Claude Code and the Codex CLI are installed through `modules/ai/`. Claude Code also gets a browser it can drive, the Playwright MCP server from nixpkgs with its own Chromium. To add or remove an MCP server, skill, plugin, agent or slash command, follow `modules/ai/README.md`. Account-level skills, connectors and ChatGPT plugins stay in the apps; your own phone skills (`voice`, `marten-food-check` and the `hindepoint` role skills) are uploaded to them from zips nixcfg builds, and a switch warns until each upload is recorded.
 - If Home Manager finds an unmanaged file where it wants to write one (for example an old `~/.ssh/config`), it renames the old file to `<name>.hm-bak` instead of failing the switch. Look for `*.hm-bak` files after a switch that takes over a new file.
 
 ## Daily use
@@ -99,7 +100,7 @@ The fish aliases are defined in `modules/fish.nix` and `users/paul/fish.nix`, an
 | `brewup` | Mac: update and upgrade Homebrew packages (switches never do this) |
 | `prefwatch` | Mac: run before and after changing one setting; prints the Nix line for it |
 | `macaudit` / `x1audit` | List what this machine has that nixcfg doesn't declare yet (see `scripts/README.md`) |
-| `skillpush` | Show which phone skills (`voice`, `marten-food-check`) are out of date in the Claude, ChatGPT and Gemini apps; `skillpush <skill>` gives you the zip to upload, `skillpush --done <skill>` records it (see `modules/ai/README.md`) |
+| `skillpush` | Show which phone skills (`voice`, `marten-food-check`, the `hindepoint` role skills) are out of date in the Claude, ChatGPT and Gemini apps; `skillpush <skill>` gives you the zip to upload, `skillpush --done <skill>` records it (see `modules/ai/README.md`) |
 | `aiaudit` | List AI clients (Claude Code, Codex, Claude Desktop, ChatGPT, Perplexity, …), their config and every skill on this machine, and the context the loaded skills cost each session |
 | `restorecheck` | Check what a restore would need that nixcfg can't rebuild: the SSH keys `modules/ssh.nix` names, `~/.voice`, unpushed work, and the x1's restic backup |
 

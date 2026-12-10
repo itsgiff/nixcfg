@@ -48,8 +48,18 @@ let
   # local/uploads.tsv records the current version for each app.
   # `skillpush` copies the zips out and records the uploads.
   phoneApps = [ "claude" "chatgpt" "gemini" ];
+  # The Hindepoint role skills (local/skills/hindepoint*), so they reach the
+  # Claude Hindepoint project and ChatGPT as well as the laptops.
+  hindepoint = [
+    "hindepoint"
+    "hindepoint-ceo"
+    "hindepoint-cmo"
+    "hindepoint-cro"
+    "hindepoint-product-management"
+    "hindepoint-consulting"
+  ];
   phoneSkills = lib.filterAttrs
-    (name: _: builtins.elem name [ "voice" "marten-food-check" ])
+    (name: _: builtins.elem name ([ "voice" "marten-food-check" ] ++ hindepoint))
     skills;
 
   # A skill's version: the start of the hash of its own store path, which

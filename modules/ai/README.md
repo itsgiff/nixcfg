@@ -21,7 +21,7 @@ command.
 | `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
 | `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/`; builds the upload zips for your phone skills and warns when one isn't uploaded (see "Your skills on your phone") |
 | `skillpush.sh` | The `skillpush` command: copies those zips out and records each upload in `local/uploads.tsv` |
-| `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, `skills/voice/`, your writing voice (see "Your writing voice" below), and `skills/marten-food-check/` (see "Marten food check" below). `uploads.tsv` records which version of each phone skill is in each app |
+| `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, `skills/voice/`, your writing voice (see "Your writing voice" below), `skills/marten-food-check/` (see "Marten food check" below), and the Hindepoint role skills `skills/hindepoint*/` (see "Hindepoint role skills" below). `uploads.tsv` records which version of each phone skill is in each app |
 
 Plugins and MCP servers are passed by the `claude` command's wrapper
 (`--plugin-dir`), so they apply to Claude Code started with `claude`. Claude
@@ -464,7 +464,7 @@ accounts, not these files. All three take the same skill zip, and none has an
 upload API, so the upload is by hand and nixcfg keeps track of it:
 
 - `phoneSkills` in `local.nix` lists the local skills that also go to your
-  accounts: `voice` and `marten-food-check` (a name without a folder in
+  accounts: `voice`, `marten-food-check` and the `hindepoint` list (a name without a folder in
   `local/skills/` is skipped). `nixcfg` stays laptop-only.
 - Every switch builds `~/.local/share/skill-uploads/<skill>.zip` (the zip's
   root is the skill's folder, as all three apps expect) and a version for each
@@ -521,6 +521,39 @@ version, not the separately maintained profile. An account copy with an extra
 private file will differ from the built copy in `skillpush` and `aiaudit`;
 check the instructions and profile separately rather than treating that
 comparison as a match. Run the regression cases before recording uploads.
+
+## Hindepoint role skills
+
+`local/skills/hindepoint*/` are skills for Paul's company, Hindepoint. Each
+one is a role, used as a lens on Hindepoint work:
+
+| Skill | Use it for |
+|---|---|
+| `hindepoint` | House rules for any Hindepoint work; every role applies it first |
+| `hindepoint-ceo` | Priorities across units, decision memos, the weekly review |
+| `hindepoint-cmo` | Positioning, website copy, brand use, campaign plans |
+| `hindepoint-cro` | Leads, discovery calls, proposals, follow-up drafts |
+| `hindepoint-product-management` | Solutions app discovery, validation, requirements, roadmaps |
+| `hindepoint-consulting` | Ops Audit, interviews, scope, runbooks, handover, acceptance gates |
+
+The roles don't call each other or run on their own. When work belongs to
+another role, the skill ends with a written handoff for Paul to pick up. Every
+role drafts and prepares; Paul approves anything that spends, sends, publishes
+or commits.
+
+These files are public on the GitHub mirror, so they hold rules and pointers
+only. Prices, clients, plans and decisions stay in Notion and Google Drive,
+and the skills read them there. Every description starts with "Hindepoint" so
+the skills only load for Hindepoint work; check `aiaudit`'s context budget
+after adding more roles.
+
+They are phone skills (the `hindepoint` list in `local.nix`), so they also
+go to the Claude and ChatGPT apps, where the Hindepoint project work happens.
+After changing one and switching, run `skillpush <skill>` for each changed
+skill and upload it (see "Your skills on your phone").
+
+The plan, with the later roles and what brings each one in, is in Google
+Drive: 00 — AI & Knowledge Systems / 04 — Agents & Skills.
 
 ## Undo
 
