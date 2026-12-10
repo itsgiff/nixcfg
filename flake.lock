@@ -29,11 +29,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796414499,
-        "narHash": "sha256-FY2vTkyG1L+PPAJKcDoBJHtKRPUSk6D642BSVqLA2X0=",
+        "lastModified": 1796914900,
+        "narHash": "sha256-1NsxoKY/abDniet5MRzL51H+KTSpkNER5DDTTWG3E1A=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "1d5632bc351b8adf13b8f04ca828da77ca5a9011",
+        "rev": "687d4d5172ad7c6689e078ce8de38a121dfbfd21",
         "type": "github"
       },
       "original": {
@@ -66,11 +66,11 @@
     "claude-plugins-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1796858582,
-        "narHash": "sha256-3aa1rMr2VaBEJh/h4YgF9wqPj4hFOSCRbcCTUvejV5w=",
+        "lastModified": 1796921037,
+        "narHash": "sha256-GBce3b2L1ADrJZQD6P5cdKyrXVH9nDTRtdhktcc+9sQ=",
         "owner": "anthropics",
         "repo": "claude-plugins-official",
-        "rev": "4e594c24ccc40b701c7e2966896132f353cb8503",
+        "rev": "022e6feed97b449e8ef6a1861b45626edd607927",
         "type": "github"
       },
       "original": {
@@ -101,11 +101,11 @@
     "emilkowalski-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796902178,
-        "narHash": "sha256-4GL8tbVRPl2MpAlEs2+kMqtEugAXLumstw3kjTVLjdI=",
+        "lastModified": 1796917516,
+        "narHash": "sha256-CZUdSMdwCKCySmBqDf2jdj9FlaP5TdRd2sxBxMHoUbo=",
         "owner": "emilkowalski",
         "repo": "skills",
-        "rev": "17a34418ac3085aa806f09be5669100ad13117a5",
+        "rev": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
         "type": "github"
       },
       "original": {
