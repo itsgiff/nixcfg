@@ -29,6 +29,7 @@ User `paul` on both, with fish as the login shell.
 │   │   ├── home.nix              # x1-only Home Manager: web-app launchers, Files bookmarks, default apps, Yogurt update check
 │   │   ├── gnome.nix             # GNOME settings (dconf): dash, power, keyboard, touchpad, extensions
 │   │   ├── wallpaper.jpg         # Desktop and lock-screen wallpaper (used by gnome.nix)
+│   │   ├── artcraft.nix          # ArtCraft Studio, packaged from its release AppImage
 │   │   ├── yogurt.nix            # Yogurt meeting notes, packaged from its release AppImage
 │   │   └── icons/                # Launcher icons: gemini.svg, notion.png, perplexity.svg, whatsapp.svg
 │   └── macbook/
@@ -141,6 +142,7 @@ No output means the system is unchanged.
 - **GNOME settings are declared** in `hosts/x1/gnome.nix`. A setting changed by hand in GNOME is put back on the next switch, so change it there instead. To find the key a toggle writes, run `dconf watch /`, change it, and read the printed key.
 - **Default apps** (`xdg.mimeApps`) and **Files sidebar bookmarks** are declared in `hosts/x1/home.nix`; GNOME Settings and Files can't change them any more.
 - **Yogurt** isn't in nixpkgs, so `hosts/x1/yogurt.nix` wraps its release AppImage. To update it, bump `version`, set `hash = lib.fakeHash`, build, and copy the real hash from the error. A weekly user timer (Monday mornings, `yogurt-update-check` in `hosts/x1/home.nix`) sends a GNOME notification when GitHub has a newer release; run it by hand with `systemctl --user start yogurt-update-check`.
+- **ArtCraft Studio** isn't in nixpkgs either, so `hosts/x1/artcraft.nix` wraps its release AppImage the same way (command `artcraft`); the Mac gets the same app from the `artcraft` cask. Update it like Yogurt: bump `version`, set `hash = lib.fakeHash`, build, and copy the real hash from the error. There's no update check for it. The Craft apps from the Mac's `artcraft-launcher` aren't installed on the x1.
 - Gemini, Notion, Perplexity and WhatsApp run as Chrome `--app` windows with their own launchers and dock icons. Apps added with Chrome's "Install as app" stay managed by Chrome sync.
 - ChatGPT (with Codex) is OpenAI's Linux app, packaged by the `codex-desktop` input (`programs.codexDesktopLinux`; command `codex-desktop`). `hosts/x1/home.nix` renames its launcher from "ChatGPT Community" to "ChatGPT" and gives it the icon from OpenAI's own .deb, like the Mac app.
 - Antigravity is Google's 2.x agent app, the same app as the Mac's `antigravity` cask, packaged by the `antigravity-nix` input (`google-antigravity`; command `antigravity`). A bot bumps the input several times a week, so `fullUpdate` keeps it current; its built-in updater can't change the Nix store. Its browser agent drives the x1's Google Chrome with your Chrome profile. The Antigravity IDE (the Mac's separate `antigravity-ide` cask) isn't installed on either machine.

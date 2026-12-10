@@ -97,6 +97,7 @@
       "alfred"
       "antigravity"
       "appcleaner"
+      "artcraft"                # ArtCraft Studio; the x1 wraps the same app (hosts/x1/artcraft.nix)
       "artcraft-launcher"
       "azure-cli"               # moved from formula to cask upstream (Nov 2026)
       "balenaetcher"

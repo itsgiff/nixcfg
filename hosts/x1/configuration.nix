@@ -205,6 +205,7 @@
     pavucontrol
     ytdownloader
 
+    (callPackage ./artcraft.nix { })   # ArtCraft Studio (wrapped AppImage, see artcraft.nix)
     (callPackage ./yogurt.nix { })   # Yogurt meeting notes (wrapped AppImage, see yogurt.nix)
   ];
 
