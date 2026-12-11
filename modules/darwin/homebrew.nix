@@ -131,7 +131,6 @@
       "photocraft"
       "perplexity"
       "plex"
-      "publii"
       "remarkable"
       "signal"
       "slack"
