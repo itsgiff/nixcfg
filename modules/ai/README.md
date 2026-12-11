@@ -10,15 +10,15 @@ command.
 | Layer | What | Managed by |
 |---|---|---|
 | Account | claude.ai skills, connectors, projects and memory; ChatGPT/Codex plugins and connectors | The Claude and ChatGPT apps. They sync to every device by themselves, so they stay out of nixcfg |
-| Machine | Claude Code (binary, settings, plugins, MCP servers, skills, agents, slash commands, `~/.claude/CLAUDE.md`); Codex CLI, skills and `~/.codex/AGENTS.md` | This folder |
+| Machine | Claude Code (binary, settings, plugins, MCP servers, skills, agents, slash commands, `~/.claude/CLAUDE.md`); Codex CLI, skills, `~/.codex/AGENTS.md`, the MCP servers in `~/.codex/config.toml` and `~/.codex/rules/nixcfg.rules` | This folder |
 | Project | `.claude/settings.json`, `.mcp.json`, `CLAUDE.md` / `AGENTS.md`, project skills in `.claude/skills/` | Committed in that project's own repo |
-| App state | `~/.claude.json`, sessions, history, sign-ins, `~/.codex/config.toml` | Never managed (the apps rewrite these) |
+| App state | `~/.claude.json`, sessions, history, sign-ins, the rest of `~/.codex/config.toml` | Never managed (the apps rewrite these) |
 
 | File | What it declares |
 |---|---|
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
-| `mcp.nix` | MCP servers for Claude Code: `nixos` (option and package search) and `playwright` (a browser) |
-| `skills.nix` | Codex CLI from pinned nixpkgs, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
+| `mcp.nix` | MCP servers for Claude Code and Codex: `nixos` (option and package search), `playwright` (a browser) and `n8n` |
+| `skills.nix` | Codex CLI from pinned nixpkgs and its rule against `npx skills add`, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
 | `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/`; builds the upload zips for your phone skills and warns when one isn't uploaded (see "Your skills on your phone") |
 | `skillpush.sh` | The `skillpush` command: copies those zips out and records each upload in `local/uploads.tsv` |
 | `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, `skills/voice/`, your writing voice (see "Your writing voice" below), `skills/marten-food-check/` (see "Marten food check" below), and the Hindepoint role skills `skills/hindepoint*/` (see "Hindepoint role skills" below). `uploads.tsv` records which version of each phone skill is in each app |
@@ -30,7 +30,9 @@ connectors.
 
 The `codex` command comes from the pinned nixpkgs package on both machines.
 Run `codex --version` after switching to verify it is on PATH. The ChatGPT app
-continues to own `~/.codex/config.toml` and sign-in state.
+owns sign-in state and most of `~/.codex/config.toml` (model, approvals,
+plugins). nixcfg only merges the MCP servers from `mcp.nix` into that file on
+each switch; the file stays writable and keeps what the app wrote.
 
 ## Every change, start to finish
 
@@ -50,13 +52,15 @@ Start a new `claude` session to pick up the change; Codex needs a new chat.
 without updating the others. If a switch fails, nothing has changed: fix the
 file or `git restore` it.
 
-## MCP servers (Claude Code)
+## MCP servers (Claude Code and Codex)
 
-MCP servers give Claude Code tools that reach outside it (GitHub, a database,
-the NixOS option search). They're declared in `servers` in `mcp.nix`. Home
-Manager writes them to `~/.config/mcp/mcp.json` and the `claude` wrapper loads
-them. Codex isn't included: the ChatGPT app owns `~/.codex/config.toml`, so add
-Codex MCP servers in the app.
+MCP servers give Claude Code and Codex tools that reach outside them (GitHub, a
+database, the NixOS option search). They're declared in `servers` in `mcp.nix`.
+Home Manager writes them to `~/.config/mcp/mcp.json`, which the `claude`
+wrapper loads, and merges the same list into `~/.codex/config.toml` on every
+switch. That file stays writable, so the ChatGPT app keeps its own settings and
+servers there. A server declared here wins over one with the same name added
+in the app, so change it here, not in the app.
 
 ### Add an MCP server
 
@@ -92,9 +96,13 @@ Pick the first kind that fits, and add a block inside `servers = { … };`:
    };
    ```
 
-The block's name (`nixos`, `context7`, …) is the name Claude Code shows. Then
-the steps in "Every change", with `gcm "feat(ai): add <name> MCP server"`. In a
-new `claude` session, `/mcp` lists it with its status.
+The block's name (`nixos`, `context7`, …) is the name Claude Code and Codex
+show. Then the steps in "Every change", with
+`gcm "feat(ai): add <name> MCP server"`. In a new `claude` session, `/mcp` lists
+it with its status; for Codex, run `codex mcp list`. A remote server that needs
+a sign-in needs it once in each: `/mcp` in Claude Code, and
+`codex mcp login <name>` for Codex (the ChatGPT app shows an **Authenticate**
+button for it too).
 
 ### The browser (Playwright)
 
@@ -137,7 +145,9 @@ machines; without the file, that server fails to start but the others work.
 
 Delete its block from `servers` (or comment it out to keep it for later), then
 the steps in "Every change". If it had a secret, also
-`rm ~/.config/mcp-secrets/<name>` on both machines.
+`rm ~/.config/mcp-secrets/<name>` on both machines. The switch doesn't take a
+removed server out of `~/.codex/config.toml` (it only adds and updates), so
+also run `codex mcp remove <name>` on both machines.
 
 ### Only for one project
 
@@ -240,10 +250,11 @@ to find one, then add it with the recipe above. Never install with
 `npx skills add`: it puts an unmanaged copy on that machine only (Codex's goes
 to `~/.agents/skills`, which nixcfg doesn't own) and writes
 `~/.agents/.skill-lock.json`. `local/AGENTS.md` tells both agents this, and
-Claude Code also denies `npx skills add`, `update` and `remove`
-(`permissions.deny` in `claude-code.nix`). `npx skills find` needs Node: the
-x1 has `nodejs`, the Mac only has `npx` through fnm. Without it the skill
-browses skills.sh instead. `aiaudit` shows any stray
+Claude Code denies `npx skills add`, `update` and `remove`
+(`permissions.deny` in `claude-code.nix`), and Codex refuses them through
+`~/.codex/rules/nixcfg.rules` (`rules` in `skills.nix`). `npx skills find`
+needs Node: the x1 has `nodejs`, the Mac only has `npx` through fnm. Without
+it the skill browses skills.sh instead. `aiaudit` shows any stray
 `~/.agents/.skill-lock.json`.
 
 ### Nix reference skills
@@ -394,8 +405,9 @@ cd ~/.nixcfg && git rm modules/ai/local/agents/<name>.md && nixSwitch && gcm "fe
   Mac, Claude Code keeps copies in `~/.claude/skills/synced/`). Don't put them here as well,
   except your own skills listed in `phoneSkills`: those live here and are uploaded with
   `skillpush` (see "Your skills on your phone").
-- **ChatGPT/Codex plugins and connectors:** the **Plugins** tab in the ChatGPT
-  app. The app owns `~/.codex/config.toml`, so nixcfg never writes it.
+- **ChatGPT/Codex plugins, connectors and settings:** the **Plugins** tab and
+  settings in the ChatGPT app. The app owns `~/.codex/config.toml`; nixcfg
+  only merges its MCP servers into it.
 - **Per-project setup:** commit it in that project's repo (`.claude/`,
   `.mcp.json`, `AGENTS.md`), not here.
 - **Claude Desktop MCP servers:** Claude Desktop rewrites its own

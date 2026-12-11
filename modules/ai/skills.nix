@@ -184,11 +184,33 @@ in
 
   programs.claude-code.skills = skills;
 
-  # The CLI and skills are managed here; the ChatGPT app still writes
-  # ~/.codex/config.toml itself.
+  # The CLI and skills are managed here. MCP servers are merged into
+  # ~/.codex/config.toml by mcp.nix; the ChatGPT app writes the rest of it.
   programs.codex = {
     enable = true;
     package = pkgs.codex;
     inherit skills;
+
+    # ~/.codex/rules/nixcfg.rules: Codex refuses the skills CLI's installs,
+    # like permissions.deny in claude-code.nix. `npx skills find` still runs.
+    # Codex checks match/not_match when it loads the file. Your own "always
+    # allow" answers go to default.rules, which stays writable.
+    rules.nixcfg = ''
+      prefix_rule(
+          pattern = ["npx", ["skills", "skills@latest"], ["add", "update", "remove"]],
+          decision = "forbidden",
+          justification = "Skills are declared in nixcfg (modules/ai/skills.nix). Propose a skills.nix patch instead.",
+          match = ["npx skills add owner/repo -g -y", "npx skills@latest update", "npx skills remove find-skills"],
+          not_match = ["npx skills find react"],
+      )
+
+      prefix_rule(
+          pattern = ["npx", "-y", ["skills", "skills@latest"], ["add", "update", "remove"]],
+          decision = "forbidden",
+          justification = "Skills are declared in nixcfg (modules/ai/skills.nix). Propose a skills.nix patch instead.",
+          match = ["npx -y skills add owner/repo"],
+          not_match = ["npx -y skills find react"],
+      )
+    '';
   };
 }

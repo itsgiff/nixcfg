@@ -1,14 +1,18 @@
 # ~/.nixcfg/modules/ai/mcp.nix
-# MCP servers for Claude Code, the same on both machines. Home Manager writes
-# them to ~/.config/mcp/mcp.json and the `claude` wrapper loads them, next to
-# the plugins. modules/ai/README.md has the steps to add or remove one.
+# MCP servers for Claude Code and Codex, the same on both machines. Home
+# Manager writes them to ~/.config/mcp/mcp.json and the `claude` wrapper loads
+# them, next to the plugins. modules/ai/README.md has the steps to add or
+# remove one.
 #
 # Never put a token or key in this file: it ends up in the Nix store and on
 # the public GitHub mirror. Keep secrets in ~/.config/mcp-secrets/<name> on
 # each machine and point env.<VAR>.file at it (see the github example).
 #
-# Codex is left out on purpose: its MCP servers live in ~/.codex/config.toml,
-# which the ChatGPT app writes itself. Add them in the app instead.
+# Codex reads its MCP servers from ~/.codex/config.toml, which the ChatGPT
+# app also writes (model, plugins, its own server). So the file isn't a
+# read-only link: mutableSettings merges these servers into it on every
+# switch and keeps everything the app added. On a clash nixcfg wins, so a
+# server listed here can't be changed in the app.
 { config, pkgs, ... }:
 
 let
@@ -68,4 +72,9 @@ in
   };
 
   programs.claude-code.enableMcpIntegration = true;
+
+  programs.codex = {
+    enableMcpIntegration = true;
+    mutableSettings = true;
+  };
 }
