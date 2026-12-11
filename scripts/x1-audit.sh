@@ -175,7 +175,7 @@ fi
 # Reviewed Nov 22 2026 (Notion task 88): app data of installed apps, VS Code
 # extension state, Claude/Codex state, GNOME/GTK state files.
 NOISE='^\.(cache|local|ssh|gnupg|pki|mozilla|thunderbird|nix-profile|nix-defexpr|nix-channels|Xauthority|ICEauthority|xsession-errors.*|lesshst|viminfo|python_history|node_repl_history|wget-hsts|bash_history|dbus|var|vscode|npm|cargo|rustup|java|zoom|steam|docker|kube|aws|azure|terraform\.d|config|nixcfg|claude|claude\.json|codex|copilot|vscode-shared|redhat|gitlab|dotnet|cups|gnome|compose-cache)$'
-CFG_NOISE='^(dconf|pulse|google-chrome|chromium|BraveSoftware|discord|Signal|Bitwarden|evolution|goa-1\.0|gnome-session|ibus|enchant|libreoffice|Claude|Electron|spotify|teams-for-linux|zoom|zoom\.conf|zoomus\.conf|solaar|Code|Codex|draw\.io|eog|epiphany|GIMP|Publii|Yogurt|gnome-control-center|gnome-initial-setup-done|gtk-2\.0|gtk-4\.0|menus|monitors\.xml|nautilus|pavucontrol\.ini|gh|omf|autostart|systemd|user-dirs\.dirs|user-dirs\.locale|.*\.hm-bak|.*~)$'
+CFG_NOISE='^(dconf|pulse|google-chrome|chromium|BraveSoftware|discord|Signal|Bitwarden|evolution|goa-1\.0|gnome-session|ibus|enchant|libreoffice|Claude|Electron|spotify|teams-for-linux|zoom|zoom\.conf|zoomus\.conf|solaar|Code|Codex|draw\.io|eog|epiphany|GIMP|Yogurt|gnome-control-center|gnome-initial-setup-done|gtk-2\.0|gtk-4\.0|menus|monitors\.xml|nautilus|pavucontrol\.ini|gh|omf|autostart|systemd|user-dirs\.dirs|user-dirs\.locale|.*\.hm-bak|.*~)$'
 {
   echo "# status  path"
   for f in "$HOME"/.[!.]* "$HOME"/.config/*; do
