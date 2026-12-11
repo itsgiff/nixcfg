@@ -50,11 +50,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796865286,
-        "narHash": "sha256-9w0b20teSIKdGzFOvq1cL4QKKvQBkEyAjEH9Nc14piU=",
+        "lastModified": 1796951642,
+        "narHash": "sha256-mcbVh/8PPerm3fOpxdhx8l7YTresjJ/TaAZthNHXo4o=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "130616a1a3d4d12f9c30c88f87e605aa66f30866",
+        "rev": "db50a302ab18ac73fc2bb636a3b8cd7a8cff0b7f",
         "type": "github"
       },
       "original": {
@@ -244,11 +244,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796588793,
-        "narHash": "sha256-1lnRI7RBmGIMBAAMGOdJFRi0aFO0zKooVCDtTQ8RJ1w=",
+        "lastModified": 1796951616,
+        "narHash": "sha256-ZhNMA0s3tq73tuDASYMTegvYR+zJB1pEtjI2YOn+t1Y=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "b2c7d72ed62420c33b6da2f6c8a973822bcfb566",
+        "rev": "90450f8d2603387ac9b59e1c967ff6074d42a087",
         "type": "github"
       },
       "original": {
@@ -421,11 +421,11 @@
     "vercel-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796892189,
-        "narHash": "sha256-Di4NSeA8b6h0CIX3BbZ3PqKRHUgs+6vvvhhBLw7+brU=",
+        "lastModified": 1796955397,
+        "narHash": "sha256-wYpU2Zk6IgJ+a7ZYc0GnFGZOj0oaPOsUgJqEZKKdRME=",
         "owner": "vercel-labs",
         "repo": "skills",
-        "rev": "2e23a462e251c5a93cb136196e6b01be07e3e748",
+        "rev": "ebec9a7ada4686f13e322e5874f8754070adb0e6",
         "type": "github"
       },
       "original": {
