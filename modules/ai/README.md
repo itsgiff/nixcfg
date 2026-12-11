@@ -328,7 +328,9 @@ including `nix flake lock`.
 
 `local/AGENTS.md` holds the rules every session should follow, in any repo:
 ask before committing or sending anything, say which machine you're on, short
-plain answers, `[VERIFY]` for missing facts, and no `npx skills add`. `local.nix` links the same file to
+plain answers, `[VERIFY]` for missing facts, and no `npx skills add`, then
+sections on communication, thoroughness, working style, building, code and
+tests. `local.nix` links the same file to
 `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, so both agents read identical
 text. Skills load only for certain tasks; this file loads every time, so keep
 it short.
