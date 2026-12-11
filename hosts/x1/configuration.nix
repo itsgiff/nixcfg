@@ -205,6 +205,7 @@
     ytdownloader
 
     (callPackage ./artcraft.nix { })   # ArtCraft Studio (wrapped AppImage, see artcraft.nix)
+    (callPackage ./artcraft-launcher.nix { })   # ArtCraft Launcher for the Craft apps (wrapped AppImage)
     (callPackage ./yogurt.nix { })   # Yogurt meeting notes (wrapped AppImage, see yogurt.nix)
   ];
 
@@ -215,6 +216,12 @@
     # Zoom through its module, not the bare package: the module builds it with
     # PipeWire audio and the GNOME desktop portal (Wayland screen sharing)
     zoom-us.enable = true;
+    # Run AppImages directly (binfmt hands them to appimage-run): the Craft
+    # apps the ArtCraft Launcher puts in ~/Applications need it on NixOS
+    appimage = {
+      enable = true;
+      binfmt = true;
+    };
   };
 
   # System version (important for NixOS upgrades - don't change after install)
