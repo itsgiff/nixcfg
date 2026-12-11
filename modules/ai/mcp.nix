@@ -39,6 +39,12 @@ in
         args = [ "--isolated" ];
       };
 
+      # Self-hosted n8n: build, run and inspect workflows. Remote (HTTP):
+      # sign in from Claude Code with /mcp, no secret here.
+      n8n = {
+        url = "https://n8n.giff.ca/mcp-server/http";
+      };
+
       # Examples. Uncomment one (or copy it), then switch.
       #
       # Needs a token, read from a file outside the repo when the server starts.
