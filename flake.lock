@@ -101,11 +101,11 @@
     "emilkowalski-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796923916,
-        "narHash": "sha256-k0Fo14VOYUzgzxFZkmvKYXXrQQ/hoh14dKpBLqfdWE0=",
+        "lastModified": 1797165603,
+        "narHash": "sha256-FifY5w/2MoqJJgZE2iy6BjAVxdR+dP8K5iIPfJofjl0=",
         "owner": "emilkowalski",
         "repo": "skills",
-        "rev": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+        "rev": "8660acef2380863cd8a6f40febd208e4f396d0d2",
         "type": "github"
       },
       "original": {
@@ -224,11 +224,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797067257,
-        "narHash": "sha256-bP71OFKDmF7CRKS2glHeLjGwFMB/+DvgpOgayekyYTA=",
+        "lastModified": 1797152205,
+        "narHash": "sha256-XdcE8AtB1Dfo+TeKo3cHxEHLbrZ8tkifE7/4ZStBIWo=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+        "rev": "7dd7987c1ed67ba8703b93955830fc755546ec21",
         "type": "github"
       },
       "original": {
