@@ -19,7 +19,7 @@ command.
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
 | `mcp.nix` | MCP servers for Claude Code and Codex: `nixos` (option and package search), `playwright` (a browser) and `n8n` |
 | `skills.nix` | Codex CLI from pinned nixpkgs and its rule against `npx skills add`, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
-| `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/`; builds the upload zips for your phone skills and warns when one isn't uploaded (see "Your skills on your phone") |
+| `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/`; builds the upload zips for your phone skills (bundling the Hindepoint roles into one) and warns when one isn't uploaded (see "Your skills on your phone") |
 | `skillpush.sh` | The `skillpush` command: copies those zips out and records each upload in `local/uploads.tsv` |
 | `local/` | The files themselves: `AGENTS.md` (see "Standing instructions" below), `skills/<name>/SKILL.md`, `agents/<name>.md`, `commands/<name>.md`. Holds `skills/nixcfg/`, the house rules for working on this repo, `skills/voice/`, your writing voice (see "Your writing voice" below), `skills/marten-food-check/` (see "Marten food check" below), and the Hindepoint role skills `skills/hindepoint*/` (see "Hindepoint role skills" below). `uploads.tsv` records which version of each phone skill is in each app |
 
@@ -480,26 +480,35 @@ upload API, so the upload is by hand and nixcfg keeps track of it:
 - `phoneSkills` in `local.nix` lists the local skills that also go to your
   accounts: `voice`, `marten-food-check` and the `hindepoint` list (a name without a folder in
   `local/skills/` is skipped). `nixcfg` stays laptop-only.
+- `phoneBundles` in `local.nix` ships several phone skills as one upload,
+  because each app takes one skill per zip. The `hindepoint` bundle is the
+  `hindepoint` skill with a new description, plus each role skill's
+  `SKILL.md` as `roles/<skill>.md`, so one upload per app covers all six. The
+  laptops still get six separate skills. A role skill in a bundle must hold
+  only a `SKILL.md`; the switch stops otherwise.
 - Every switch builds `~/.local/share/skill-uploads/<skill>.zip` (the zip's
   root is the skill's folder, as all three apps expect) and a version for each
-  skill, which changes only when a file in the skill changes.
+  skill or bundle, which changes only when a file in it changes.
 - Until `local/uploads.tsv` has that version for each app (`claude`,
   `chatgpt`, `gemini`), the switch ends with a warning like
   `paul profile: Skill voice (version …) isn't uploaded to chatgpt, gemini yet`.
   Both machines read the same committed file, so one upload clears it on both.
 
-After changing a phone skill and switching:
+After changing phone skills (or a flake update) and switching:
 
 ```fish
 skillpush                    # each phone skill, and which apps have its current version
-skillpush voice              # copies voice.zip to ~/Downloads/skill-uploads/ and opens the folder
-# upload it: claude.ai > Customize > Skills > + > Upload a skill
-#            chatgpt.com > Plugins > Skills > + > Upload from computer
-#            gemini.google.com > Customize > Skills > Upload
+skillpush --all              # empties ~/Downloads/skill-uploads/, copies in every zip an app
+                             # still needs, lists the apps for each, and opens the folder
+# upload them: claude.ai > Customize > Skills > + > Upload a skill
+#              chatgpt.com > Plugins > Skills > + > Upload from computer
+#              gemini.google.com > Customize > Skills > Upload
 # (if an app says the skill exists, delete the old one there first)
-skillpush --done voice       # or: skillpush --done voice claude gemini, for some apps only
-cd ~/.nixcfg && git add modules/ai/local/uploads.tsv && gcm "chore(ai): record voice uploads" && git push
+skillpush --done-all         # records them all; or: skillpush --done-all claude gemini, for some apps only
+cd ~/.nixcfg && git add modules/ai/local/uploads.tsv && gcm "chore(ai): record phone skill uploads" && git push
 ```
+
+For one skill only: `skillpush voice`, then `skillpush --done voice [app...]`.
 
 Upload from the web or desktop apps; the phone apps pick the skill up from
 your account. In ChatGPT, call it with `@voice` in the Work tab. On the Mac,
@@ -508,7 +517,10 @@ account (`~/.claude/skills/synced/`), so Claude's side is checked for real;
 ChatGPT and Gemini can't be read back, so for them `uploads.tsv` is your word.
 
 To add a phone skill, add its name to `phoneSkills`; to drop one, remove the
-name and its rows in `uploads.tsv` (delete it in the apps by hand).
+name and its rows in `uploads.tsv` (delete it in the apps by hand). To bundle
+skills, add an entry to `phoneBundles` (its first skill leads), drop the
+members' own rows in `uploads.tsv`, and delete the members' old copies in the
+apps once the bundle is uploaded.
 
 ## Marten food check
 
@@ -562,9 +574,11 @@ the skills only load for Hindepoint work; check `aiaudit`'s context budget
 after adding more roles.
 
 They are phone skills (the `hindepoint` list in `local.nix`), so they also
-go to the Claude and ChatGPT apps, where the Hindepoint project work happens.
-After changing one and switching, run `skillpush <skill>` for each changed
-skill and upload it (see "Your skills on your phone").
+go to the Claude, ChatGPT and Gemini apps, where the Hindepoint project work
+happens. They go up as one bundled `hindepoint` skill (the `hindepoint` entry
+in `phoneBundles`), with the roles as files in `roles/`. After changing any of
+them and switching, run `skillpush --all`, upload `hindepoint.zip`, then
+`skillpush --done-all` (see "Your skills on your phone").
 
 The plan, with the later roles and what brings each one in, is in Google
 Drive: 00 — AI & Knowledge Systems / 04 — Agents & Skills.
