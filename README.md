@@ -47,7 +47,7 @@ User `paul` on both, with fish as the login shell.
 │   │   │   ├── AGENTS.md         #     Standing instructions for every session: ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md
 │   │   │   ├── uploads.tsv       #     Which version of each phone skill is uploaded to Claude, ChatGPT and Gemini
 │   │   │   └── skills/
-│   │   │       ├── hindepoint*/  #     Hindepoint role skills: house rules plus CEO, CMO, CRO, product management, consulting
+│   │   │       ├── hindepoint*/  #     Hindepoint role skills: house rules plus CEO, CMO, CRO, product management, consulting, opportunity review
 │   │   │       ├── nixcfg/       #     House rules for agents working on this repo (patches only, checks, gotchas)
 │   │   │       └── voice/        #     Paul's writing voice: core rules plus offers, letters, career, texts (samples stay private in ~/.voice)
 │   │   └── README.md             #   How to add or remove MCP servers, skills, plugins, agents and commands

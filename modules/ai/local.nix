@@ -57,6 +57,7 @@ let
     "hindepoint-cro"
     "hindepoint-product-management"
     "hindepoint-consulting"
+    "hindepoint-opportunity"
   ];
   phoneSkills = lib.filterAttrs
     (name: _: builtins.elem name ([ "voice" "marten-food-check" ] ++ hindepoint))

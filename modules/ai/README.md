@@ -561,6 +561,7 @@ one is a role, used as a lens on Hindepoint work:
 | `hindepoint-cro` | Leads, discovery calls, proposals, follow-up drafts |
 | `hindepoint-product-management` | Solutions app discovery, validation, requirements, roadmaps |
 | `hindepoint-consulting` | Ops Audit, interviews, scope, runbooks, handover, acceptance gates |
+| `hindepoint-opportunity` | Grading new app, product, GTM and monetisation ideas, and the Opportunity roadmap on the Hindepoint project page |
 
 The roles don't call each other or run on their own. When work belongs to
 another role, the skill ends with a written handoff for Paul to pick up. Every
