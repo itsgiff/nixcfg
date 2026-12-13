@@ -57,6 +57,7 @@ its own track only once it has three or more items.
 - [AI] Job-search skill that reuses the voice skill's career guide — both
 - [AI] Audit Claude Code and Codex instructions for conflicts and review seven Anthropic repos for gaps in existing skills and plugins — both
 - [AI] Anthropic document skills (pdf, docx, xlsx, pptx) with their Python and LibreOffice dependencies — both
+- [AI] Evaluate [Product Hunt MCP](https://mcp.producthunt.com/mcp) for product discovery in Claude Code and Codex — both
 - [Resilience] Off-site copy: Synology Hyper Backup to the second Synology (outside the repo)
 
 ## Parked
