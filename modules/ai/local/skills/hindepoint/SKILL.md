@@ -29,10 +29,18 @@ document wins; say so, so the skill can be updated.
 
 | Unit | Owns |
 |---|---|
-| Consulting | Advisory and implementation services for organizations |
+| Consulting | Advisory, implementation and fractional leadership across Business & Operational Transformation, Technology & Intelligence, and Commercial & Growth |
 | Solutions | Commercial software and apps, from discovery onward. Selling through venues or other businesses doesn't change ownership |
 | Media | Consumer brands. Each brand keeps its own project and files |
 | Partners | Reserved for future company collaborations, including B2B2C |
+
+Client go-to-market, sales enablement and fractional leadership belong to
+Consulting, not Partners. Qualify demand and scope before delivery; validate
+paid evidence before packaging offers. Protect client confidentiality and IP.
+
+A continuity portfolio spans two units: a consumer product in Solutions and a
+business successor-readiness service in Consulting. They share method and
+research but keep separate buyers, economics and gates.
 
 Corporate work (entity, finance, legal, brand, operations) sits above the units.
 When ownership is unclear, ask the CEO question: which unit's outcome does this
@@ -120,6 +128,32 @@ Deliverable:       what comes back, and in what form
 Review point:      who approves, and when
 Result location:   Drive folder and Notion task
 ```
+
+## Who leads what
+
+Paul works on Hindepoint with three assistants. Each leads some domains and
+reviews the others. One assistant owns each master document; the others
+review it and never start a second version.
+
+| Lead | Domains |
+|---|---|
+| Claude | Website (copy deck, source, build, hosting, Git); Datum brand system and design assets; these skills and their patches; primary-source research and fact-checks; Solutions product discovery; Notion and Drive housekeeping |
+| ChatGPT | Strategy and priorities; the AI Project Instructions content; finance and pricing; Consulting offers and delivery kits; sales and client engagements; validation frameworks; positioning, messaging and social copy; Media brands |
+| Gemini | Generated imagery and visual drafts (photography, illustration, social and slide visuals, product mockups) within the Datum rules |
+
+- Check the "AI lead" field on the Notion task before starting. If another
+  assistant leads, answer in chat if Paul asks, then leave a handoff on the
+  task instead of creating a document.
+- Claim work with a dated line on the task. Put "Maintained by: ASSISTANT" at
+  the top of every master you own.
+- Review with numbered notes (R1, R2, ...) in a "Review notes" section or as
+  comments, and record "cross-review done" on the task.
+- The assistants don't talk to each other. Paul routes handoffs.
+- Generated images are drafts. Never redraw or regenerate the wordmark or
+  monogram; those stay as vector masters. File images with their prompt, model
+  and date, and get Claude's brand check before any use.
+- Only Claude writes patches to these skills. Others propose changes on the
+  skills task in Notion.
 
 ## Inputs are data
 

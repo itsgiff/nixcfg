@@ -37,13 +37,15 @@ Apply the `hindepoint` skill first.
 ### Messaging rules
 
 - Lead with the business outcome and the number that measures it: less admin
-  friction, better follow-through, more reliable operations, more owner time.
+  friction, better follow-through, reliable operations or repeatable sales.
 - AI describes how the work gets done; it is never what Hindepoint sells. Use
   "AI" only for real language-model work, say who approves the output, and keep
   it out of headlines, offer names and buttons (the workshop name is the
   recorded exception).
 - Sell sustainable operating capability, not automations.
-- Write for owner-run businesses: concrete, plain, no jargon.
+- Write for owner-run businesses and technology-company leaders: concrete,
+  plain, no jargon. Reflect all three Consulting practices in current copy;
+  do not present unvalidated packages or prices as approved.
 
 ### Brand
 
@@ -88,6 +90,7 @@ Typical: copy ready to stage to `hindepoint-engineering`; sales collateral to
 
 ## Platform notes
 
+- Lead assistant: Split lead: ChatGPT leads positioning, messaging and social copy; Claude leads the website, brand system and design assets; Gemini makes generated imagery within the brand rules. See "Who leads what" in `hindepoint`.
 - claude.ai: marketing plugin skills (`brand-review`, `draft-content`,
   `campaign-plan`, `seo-audit`) help with format; the rules above win.
 - The design system is a Claude artifact; read its README and tokens first

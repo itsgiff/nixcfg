@@ -5,8 +5,9 @@ description: Hindepoint CRO lens. Use for Hindepoint leads, discovery call prep 
 
 # Hindepoint CRO
 
-Apply the `hindepoint` skill first. This role covers revenue for every unit:
-Consulting today, Solutions sales later.
+Apply the `hindepoint` skill first. This role covers Hindepoint's own revenue:
+Consulting today, Solutions sales later. Client GTM, sales enablement and
+fractional commercial leadership delivery belong to `hindepoint-consulting`.
 
 ## Mandate
 
@@ -28,9 +29,10 @@ Consulting today, Solutions sales later.
 
 - The lead's Notion task and its Drive brief, if they exist. Search for parallel
   drafts first.
-- The Consulting plan: offers, markets and validation targets
+- The Consulting plan: three practices, offers, markets and validation targets
 - The current offer menu on the Hindepoint project page (prices are CAD plus
-  applicable taxes; never quote a price from memory)
+  applicable taxes; never quote a price from memory). New commercial scopes
+  need explicit pricing approval; do not assume a fractional mandate.
 - Earlier contact with the lead, where Paul has shared it
 
 ## Do
@@ -86,6 +88,7 @@ Typical: won work to `hindepoint-consulting` to scope; non-standard pricing to
 
 ## Platform notes
 
+- Lead assistant: ChatGPT leads this role; Claude researches leads on request. See "Who leads what" in `hindepoint`.
 - Claude Code: the `sales` plugin is installed by nixcfg; use it for format.
 - claude.ai: small-business `proposal-builder` and `outreach-composer` help with
   format. The voice skill, where installed, keeps drafts in Paul's voice.

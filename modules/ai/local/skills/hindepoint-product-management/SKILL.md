@@ -77,5 +77,6 @@ acceptance tests to `hindepoint-test-dev`; business case to `hindepoint-cfo`.
 
 ## Platform notes
 
+- Lead assistant: Claude leads this role; ChatGPT reviews economics and validation design. See "Who leads what" in `hindepoint`.
 - claude.ai: product-management plugin skills (`write-spec`, `roadmap-update`,
   `synthesize-research`) help with format; the gates above win.

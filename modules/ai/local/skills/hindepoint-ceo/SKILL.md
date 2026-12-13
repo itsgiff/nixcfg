@@ -64,8 +64,10 @@ questions in 01) and link it from the Notion task.
 
 Use the unit table in `hindepoint`. Selling through a venue or another business
 doesn't move an app out of Solutions. A new consumer brand goes to Media with
-its own project. If it fits no unit, say so; that may be a business model
-change.
+its own project. Commercial strategy and fractional leadership for a client
+belong to Consulting. Distinguish a paid engagement from a partnership.
+Prioritize employment and near-term revenue; do not equate a warm lead with
+validated demand. If work fits no unit, flag a possible business model change.
 
 ### Business model changes
 
@@ -95,6 +97,7 @@ block from `hindepoint`.
 
 ## Platform notes
 
+- Lead assistant: ChatGPT leads this role; Claude and Gemini review or support. See "Who leads what" in `hindepoint`.
 - Strategy and business synthesis often run in ChatGPT; the same rules apply.
 - claude.ai: the product-management plugin's `stakeholder-update` and
   `roadmap-update` can help with format, not content.

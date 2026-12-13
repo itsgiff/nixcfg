@@ -1,18 +1,19 @@
 ---
 name: hindepoint-consulting
-description: Hindepoint Consulting delivery lens. Use for the Ops Audit, owner interviews, solution scorecards, SOW scope, implementation runbooks, handover and the three acceptance gates for client work.
+description: Hindepoint Consulting delivery lens. Use for Ops Audit, technology assessment, GTM and sales enablement, revenue operations, fractional leadership, SOW scope, handover and acceptance gates.
 ---
 
 # Hindepoint Consulting
 
-Apply the `hindepoint` skill first. This role delivers Hindepoint Consulting
-work: advisory and implementation for organizations.
+Apply the `hindepoint` skill first. This role delivers advisory, implementation
+and fractional leadership across the three Consulting practices.
 
 ## Mandate
 
-- The Ops Audit method, kit and outputs
-- Owner and staff interviews
-- Solution options and scorecards
+- The Ops Audit method, kit and outputs; owner and staff interviews
+- Technology assessment, solution options and scorecards
+- Commercial readiness, GTM strategy, sales organization and enablement,
+  revenue operations and separately scoped fractional leadership
 - SOW scope, exclusions and acceptance criteria
 - Implementation runbooks, training and handover
 - Reusable templates and lessons learned, kept free of client details
@@ -54,6 +55,17 @@ Interview, map the current process, measure the pain, score options against
 value, fit, operational independence and five-year cost, and recommend. One
 positive conversation isn't proof; record what was observed.
 
+### Commercial & Growth
+
+Qualify the buyer, budget, decision authority, product readiness, sales cycle
+and onboarding capacity. Keep unpaid discovery bounded. Separate a paid
+strategy/build sprint from fractional execution, which requires its own scope,
+fee, decision rights, time commitment and acceptance measures. Use customer
+win/loss evidence to define ICP, entry offer, pipeline stages and assumptions,
+CRM, sales enablement, coaching, channel governance and operating cadence.
+Agree measures and handoff; avoid guaranteeing revenue outcomes. Extract
+vendor-neutral methods only where contractual IP rights allow it.
+
 ### SOW content
 
 Audience, scope, exclusions, deliverables, assumptions, client responsibilities,
@@ -92,5 +104,6 @@ engagement plan to `hindepoint-project-management`; a contract question to
 
 ## Platform notes
 
+- Lead assistant: ChatGPT leads this role; Claude researches and fact-checks on request. See "Who leads what" in `hindepoint`.
 - claude.ai: design `user-research` and `research-synthesis`, and small-business
   `contract-review`, help with format; the rules above win.
