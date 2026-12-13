@@ -71,7 +71,7 @@ let
   phoneBundles = {
     hindepoint = {
       skills = hindepoint;
-      description = "Hindepoint house rules plus the CEO, CMO, CRO, product management and consulting roles. Use for any work on Paul's company Hindepoint (priorities, positioning and copy, leads and proposals, Solutions apps, consulting delivery). Drafts only; Paul approves anything that spends, sends or publishes.";
+      description = "Hindepoint house rules plus the CEO, CMO, CRO, product management, consulting and opportunity review roles. Use for any work on Paul's company Hindepoint (priorities, positioning and copy, leads and proposals, Solutions apps, consulting delivery, grading new ideas for the roadmap). Drafts only; Paul approves anything that spends, sends or publishes.";
     };
   };
 
