@@ -117,4 +117,5 @@ Each module is designed to be modular and composable. You can:
 - With `cleanup = "check"`, removing an entry from `homebrew.nix` doesn't uninstall it: run `brew uninstall <name>` yourself. If something is installed but not declared, the switch stops and lists it; declare it or uninstall it, then switch again.
 - `"uninstall"` and `"zap"` are the removing modes (`zap` also deletes app data). They also remove undeclared Mac App Store apps, which is why this config uses `"check"`.
 - To find the key a System Settings toggle writes, use `prefwatch` (see `scripts/README.md`).
-- To apply changes, run `sudo darwin-rebuild switch --flake .#macbook` (or the `nixSwitch` alias)
+- To apply changes, run `nixSwitch` (or `sudo darwin-rebuild switch --flake .#macbook`)
+- `nixSwitch`, `nixUpgrade` and `fullUpdate` call darwin-rebuild by its full path, `/nix/var/nix/profiles/system/sw/bin/darwin-rebuild`, because `sudo` keeps the caller's PATH and a terminal opened from an app can lack `/run/current-system/sw/bin`. If a bare `sudo darwin-rebuild` says "command not found", use that full path

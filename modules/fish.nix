@@ -8,6 +8,13 @@
 let
   # Define platform-specific content
   isMacOS = pkgs.stdenv.hostPlatform.isDarwin;
+  # On the Mac, call darwin-rebuild by its full path: sudo keeps the caller's
+  # PATH, and a fish started from an app can lack /run/current-system/sw/bin
+  # (nix-darwin skips its PATH setup when __NIX_DARWIN_SET_ENVIRONMENT_DONE is
+  # inherited). The system profile also survives macOS clearing /run at boot.
+  rebuild = if isMacOS
+    then "sudo /nix/var/nix/profiles/system/sw/bin/darwin-rebuild"
+    else "sudo nixos-rebuild";
 in {
   # Common Fish Shell configuration
   programs.fish = {
@@ -49,8 +56,8 @@ in {
       # Flake building and updating
       nixFlakeCheck = "cd ~/.nixcfg && nix flake check";
       nixFlakeUpdate = "cd ~/.nixcfg && nix flake update";
-      nixSwitch = "cd ~/.nixcfg && ${if isMacOS then "sudo darwin-rebuild" else "sudo nixos-rebuild"} switch --flake .#${hostname}";
-      nixUpgrade = "cd ~/.nixcfg && nix flake update && ${if isMacOS then "sudo darwin-rebuild" else "sudo nixos-rebuild"} switch --flake .#${hostname}";
+      nixSwitch = "cd ~/.nixcfg && ${rebuild} switch --flake .#${hostname}";
+      nixUpgrade = "cd ~/.nixcfg && nix flake update && ${rebuild} switch --flake .#${hostname}";
       
       # System maintenance
       nixClean = "sudo nix-collect-garbage --delete-older-than 2d";

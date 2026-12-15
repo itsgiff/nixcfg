@@ -7,7 +7,10 @@
 let
   # Define platform-specific content
   isMacOS = pkgs.stdenv.hostPlatform.isDarwin;
-  rebuild = if isMacOS then "sudo darwin-rebuild" else "sudo nixos-rebuild";
+  # Full path on the Mac; see the note on `rebuild` in modules/fish.nix
+  rebuild = if isMacOS
+    then "sudo /nix/var/nix/profiles/system/sw/bin/darwin-rebuild"
+    else "sudo nixos-rebuild";
 in {
   # Import the common fish configuration
   imports = [ ../../modules/fish.nix ];
