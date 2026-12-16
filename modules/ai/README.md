@@ -341,7 +341,7 @@ including `nix flake lock`.
 ask before committing or sending anything, say which machine you're on, short
 plain answers, `[VERIFY]` for missing facts, and no `npx skills add`, then
 sections on communication, thoroughness, working style, building, code and
-tests. `local.nix` links the same file to
+tests and project organization. The routing rules refer to the private Notion Project Map without copying its contents here. `local.nix` links the same file to
 `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, so both agents read identical
 text. Skills load only for certain tasks; this file loads every time, so keep
 it short.

@@ -53,3 +53,9 @@ for particular tasks.
 - Prefer extending an existing test over adding a new file. Don't write tests for code that isn't wired in yet.
 - If a change makes the test suite noticeably slower or the test diff larger than the code diff, stop and justify it to me first.
 - Run only the tests for what you touched, not the full suite, unless I ask or CI requires it.
+
+## Project organization
+- For project tracking, check the current Notion Project Map and search current and former names first. Reuse the record for the same outcome. Give new work an area and parent where applicable. Keep ideas in the existing ledger until approved.
+- Start a separate AI workspace only for a lasting difference in instructions, files or access. Match the canonical name and respect private boundaries and assigned leads.
+- At handoff, update the existing Notion record with the decision, owner, next action or close reason, and links. Keep deliverables in Drive and implementation in Git.
+- Review inactive work after 60 days. Check open work, dependencies, linked conversations, schedules and recovery before archiving. Never delete as a shortcut.
