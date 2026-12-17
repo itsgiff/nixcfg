@@ -109,6 +109,7 @@ in
   home.packages = with pkgs; [
     # Add X1-specific packages here
     yogurt-update-check   # also runnable by hand; pass a version to test, e.g. 0.0.0
+    wl-clipboard          # wl-copy/wl-paste: lets gh copy its browser sign-in code on Wayland
   ];
 
   # Yogurt is a pinned AppImage (yogurt.nix), so fullUpdate never updates it.
