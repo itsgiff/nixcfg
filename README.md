@@ -159,6 +159,7 @@ No output means the system is unchanged.
 - **Homebrew `cleanup = "check"`:** a switch never removes anything, but it stops and lists any Homebrew package that isn't declared in `homebrew.nix`. Declare it or uninstall it, then switch again.
 - Switches never update or upgrade Homebrew packages; run `brewup` when you want that.
 - **The Dock pins Google Chrome only** (`persistent-apps` in `modules/darwin/defaults.nix`). Anything pinned by hand is removed on the next switch.
+- **VS Code** comes from Home Manager (`modules/vscode.nix`), not Homebrew. Its app is copied, not linked, into `~/Applications/Home Manager Apps` (`hosts/macbook/home.nix`), so Spotlight finds it. A switch may ask to give your terminal App Management permission (System Settings > Privacy & Security > App Management).
 - **Claude Code sign-in links** open `~/Applications/Claude Code URL Handler.app`, which Claude Code creates but doesn't update when it's upgraded. Every switch points it at the installed Claude Code (`modules/ai/claude-code.nix`).
 - Before changing a setting in System Settings or an app, run `prefwatch`, change one thing, then run `prefwatch` again to get the Nix line to declare it.
 

@@ -9,4 +9,10 @@
   home.packages = with pkgs; [
     python3
   ];
+
+  # Copy Home Manager apps (VS Code) into ~/Applications/Home Manager Apps
+  # instead of symlinking them, so Spotlight and the Apps launcher find them.
+  # home.stateVersion 24.11 still defaults to linkApps; 25.11+ defaults to this.
+  targets.darwin.linkApps.enable = false;
+  targets.darwin.copyApps.enable = true;
 }
