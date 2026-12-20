@@ -40,7 +40,7 @@ User `paul` on both, with fish as the login shell.
 ├── modules/
 │   ├── ai/                       # AI clients, shared by both hosts (see modules/ai/README.md):
 │   │   ├── claude-code.nix       #   Claude Code package, user settings and plugins
-│   │   ├── mcp.nix               #   MCP servers for Claude Code (NixOS option search, Playwright browser)
+│   │   ├── mcp.nix               #   MCP servers for Claude Code (NixOS option search, Playwright browser, Craft Anything)
 │   │   ├── skills.nix            #   Skills from other repos, for Claude Code and Codex; checks all skills
 │   │   ├── local.nix             #   Your own standing instructions, skills, agents and slash commands, from local/; phone skill zips
 │   │   ├── skillpush.sh          #   skillpush: upload zips for phone skills and the record of uploads

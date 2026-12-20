@@ -17,7 +17,7 @@ command.
 | File | What it declares |
 |---|---|
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
-| `mcp.nix` | MCP servers for Claude Code and Codex: `nixos` (option and package search), `playwright` (a browser) and `n8n` |
+| `mcp.nix` | MCP servers for Claude Code and Codex: `nixos` (option and package search), `playwright` (a browser), `craft-anything` (study and rebuild software; its CLI comes with the app) and `n8n` |
 | `skills.nix` | Codex CLI from pinned nixpkgs and its rule against `npx skills add`, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
 | `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/`; builds the upload zips for your phone skills (bundling the Hindepoint roles into one) and warns when one isn't uploaded (see "Your skills on your phone") |
 | `skillpush.sh` | The `skillpush` command: copies those zips out and records each upload in `local/uploads.tsv` |
@@ -115,6 +115,17 @@ nothing on disk. The window opens where you can see it. Claude Code asks
 before each browser action; answer "don't ask again" only for tools you're
 happy to let it use freely (for example `browser_snapshot`). Ask for it by
 name ("use the Playwright browser to …") when you want it instead of WebFetch.
+
+### Craft Anything
+
+`craft-anything` in `mcp.nix` runs `craft-anything-cli mcp`, the CLI that comes
+with the Craft Anything app (the x1's wrapped AppImage, the Mac's cask), so it
+needs the app installed on that machine. Its tools study a website, app or game
+(Clean room unless Deep mode is on in the app's settings). Started from Claude
+Code or Codex it has no app window to ask for approval, so tools that run code,
+such as a rebuild, answer `consent_required` and do nothing: start builds in the
+app and use these tools to inspect. Don't run `craft-anything-cli setup` or its Connect screen:
+they write their own entries into `~/.claude.json` and `~/.codex/config.toml`.
 
 ### An MCP server that needs a token or key
 

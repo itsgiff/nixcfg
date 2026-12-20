@@ -43,6 +43,23 @@ in
         args = [ "--isolated" ];
       };
 
+      # Craft Anything (storytold/craft-anything): study how a website, app or
+      # game works and rebuild it, as 320 tools. Its CLI comes with the app,
+      # not from nixpkgs: the x1 wraps the AppImage (hosts/x1/craft-anything.nix)
+      # and the Mac has the `craft-anything` cask, so point at each one's copy.
+      # Clean room unless Deep mode is on in the app's settings. Started this
+      # way it has no app window to ask in, so tools that run code (a rebuild,
+      # a build command) refuse with consent_required: start builds in the app.
+      # Don't run `craft-anything-cli setup`: it writes its own entries.
+      craft-anything = {
+        command =
+          if pkgs.stdenv.hostPlatform.isDarwin then
+            "/opt/homebrew/bin/craft-anything-cli"
+          else
+            "/run/current-system/sw/bin/craft-anything-cli";
+        args = [ "mcp" ];
+      };
+
       # Self-hosted n8n: build, run and inspect workflows. Remote (HTTP):
       # sign in from Claude Code with /mcp, no secret here.
       n8n = {
