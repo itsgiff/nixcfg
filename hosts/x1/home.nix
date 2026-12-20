@@ -206,6 +206,21 @@ in
     # Own dock icon instead of grouping under Chrome (same scheme as Notion)
     settings.StartupWMClass = "chrome-gemini.google.com__-Default";
   };
+
+  # Clarify (CRM): the desktop app is macOS and Windows only, so the same
+  # Chrome --app approach as Notion. The web app has no bot-free call
+  # recording; that needs the Mac app. Icon: from the Mac app's icon.icns.
+  xdg.desktopEntries.clarify = {
+    name = "Clarify";
+    genericName = "CRM";
+    comment = "Clarify in a Chrome app window";
+    icon = "${./icons/clarify.png}";
+    exec = "${pkgs.google-chrome}/bin/google-chrome-stable --app=https://app.clarify.ai";
+    categories = [ "Office" ];
+    terminal = false;
+    # Own dock icon instead of grouping under Chrome (same scheme as Notion)
+    settings.StartupWMClass = "chrome-app.clarify.ai__-Default";
+  };
   
   # Files (Nautilus) sidebar bookmarks: the NFS shares from the Synology
   # (modules/nixos/nfs.nix) and Downloads. Add bookmarks here, not in Files:

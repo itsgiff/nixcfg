@@ -105,6 +105,7 @@
       "bitwarden"
       "brew-browser"
       "chatgpt"
+      "clarify"                 # Clarify CRM; records calls without a bot (Apple silicon, updates itself). The x1 has the web app (hosts/x1/home.nix)
       "claude"
       "craft-anything"          # Craft Anything, with craft-anything-cli; the x1 wraps the same app (hosts/x1/craft-anything.nix)
       "deckcraft"
