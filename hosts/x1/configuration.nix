@@ -206,6 +206,7 @@
 
     (callPackage ./artcraft.nix { })   # ArtCraft Studio (wrapped AppImage, see artcraft.nix)
     (callPackage ./artcraft-launcher.nix { })   # ArtCraft Launcher for the Craft apps (wrapped AppImage)
+    (callPackage ./craft-anything.nix { })   # Craft Anything app and CLI (wrapped AppImage, see craft-anything.nix)
     (callPackage ./yogurt.nix { })   # Yogurt meeting notes (wrapped AppImage, see yogurt.nix)
   ];
 

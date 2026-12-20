@@ -106,6 +106,7 @@
       "brew-browser"
       "chatgpt"
       "claude"
+      "craft-anything"          # Craft Anything, with craft-anything-cli; the x1 wraps the same app (hosts/x1/craft-anything.nix)
       "deckcraft"
       "discord"
       "drawio"
