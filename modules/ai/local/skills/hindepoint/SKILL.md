@@ -92,6 +92,30 @@ Before asking Paul to review or approve anything, save it in the right Drive
 folder, check access, and give the direct Drive link in chat and on the Notion
 task. If filing fails, say so before asking for review.
 
+## Document design (Datum)
+
+Every Hindepoint document uses the Datum identity: private, internal and
+client-facing alike, whichever assistant creates or edits it.
+
+- Start from the master templates in Drive: 02 Brand & Marketing / 05 Document
+  Templates (Doc, Sheet, Slides). Copy one; never start from a blank file or a
+  tool's default theme.
+- Fonts: Schibsted Grotesk 600 for titles and headings, Inter for everything
+  else. Colours: ink #111315 text, graphite #5B6168 secondary, hairline
+  #D9DAD5 rules, paper #FAFAF7 page, white surfaces; green #1F7A3F and red
+  #B3261E for status only. Survey Orange #E4572E is the point mark only, never
+  text or fills. Square corners.
+- Docs carry the running header (monogram, HINDEPOINT · DIVISION · CLASS) and
+  a footer with class and date. Sheets have an ink header row with paper text.
+- Never redraw or generate the wordmark, point or monogram; use the approved
+  assets in 02 Brand & Marketing / 02 Approved Assets.
+- Brand check before handoff: template, fonts, colours, header and footer,
+  class label. Record PASS, PARTIAL, EXEMPT or BLOCKED on the Notion task.
+- Exempt: fixed records (signed PDFs, filings, receipts), third-party files,
+  archives, and anything already issued to a client. Restyle an issued
+  document only with Paul's approval, as a new version.
+- The full rule is section 11 of the Document management standard.
+
 ## What needs Paul
 
 Get Paul's explicit OK before any of these. Draft and prepare freely; don't act.
