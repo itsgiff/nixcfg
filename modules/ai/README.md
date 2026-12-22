@@ -1,6 +1,6 @@
 # modules/ai
 
-Claude Code and the Codex CLI, set up the same way on both machines through Home Manager.
+Claude Code, the Codex CLI and Herdr, set up the same way on both machines through Home Manager.
 This page is the how-to: each recipe below says which file to edit and which
 commands to run, to add or remove an MCP server, skill, plugin, agent or slash
 command.
@@ -10,7 +10,7 @@ command.
 | Layer | What | Managed by |
 |---|---|---|
 | Account | claude.ai skills, connectors, projects and memory; ChatGPT/Codex plugins and connectors | The Claude and ChatGPT apps. They sync to every device by themselves, so they stay out of nixcfg |
-| Machine | Claude Code (binary, settings, plugins, MCP servers, skills, agents, slash commands, `~/.claude/CLAUDE.md`); Codex CLI, skills, `~/.codex/AGENTS.md`, the MCP servers in `~/.codex/config.toml` and `~/.codex/rules/nixcfg.rules` | This folder |
+| Machine | Claude Code (binary, settings, plugins, MCP servers, skills, agents, slash commands, `~/.claude/CLAUDE.md`); Codex CLI, skills, `~/.codex/AGENTS.md`, the MCP servers in `~/.codex/config.toml` and `~/.codex/rules/nixcfg.rules`; Herdr and its settings | This folder |
 | Project | `.claude/settings.json`, `.mcp.json`, `CLAUDE.md` / `AGENTS.md`, project skills in `.claude/skills/` | Committed in that project's own repo |
 | App state | `~/.claude.json`, sessions, history, sign-ins, the rest of `~/.codex/config.toml` | Never managed (the apps rewrite these) |
 
@@ -18,6 +18,7 @@ command.
 |---|---|
 | `claude-code.nix` | Claude Code package, user settings (`~/.claude/settings.json`) and plugins; on the Mac, keeps the sign-in link handler pointed at the installed Claude Code |
 | `mcp.nix` | MCP servers for Claude Code and Codex: `nixos` (option and package search), `playwright` (a browser), `craft-anything` (study and rebuild software; its CLI comes with the app) and `n8n` |
+| `herdr.nix` | Herdr, the terminal multiplexer for coding agents, and its settings (see "Herdr" below) |
 | `skills.nix` | Codex CLI from pinned nixpkgs and its rule against `npx skills add`, plus skills from other people's repos for Claude Code and Codex; checks every skill (these and `local/skills/`) on each switch |
 | `local.nix` | Your own standing instructions, skills, agents and slash commands, read from `local/`; builds the upload zips for your phone skills (bundling the Hindepoint roles into one) and warns when one isn't uploaded (see "Your skills on your phone") |
 | `skillpush.sh` | The `skillpush` command: copies those zips out and records each upload in `local/uploads.tsv` |
@@ -432,6 +433,30 @@ cd ~/.nixcfg && git rm modules/ai/local/agents/<name>.md && nixSwitch && gcm "fe
 ```
 
 (`local/commands/` for a command.)
+
+## Herdr
+
+`herdr` runs several agents side by side in one terminal and shows which are
+working, done or waiting for you. Start it with `herdr`, then run `claude` or
+`codex` in a pane. Detach with `ctrl+b` then `q` (the agents keep running) and
+run `herdr` again to come back; `ctrl+b` then `?` lists the keys, and
+`herdr server stop` ends everything.
+
+- **Settings** are declared in `herdr.nix`; `~/.config/herdr/config.toml` is a
+  read-only link, so Herdr's settings screen can't save. `herdr --default-config`
+  lists the options, and `herdr config check` checks the file.
+- **No integrations:** Herdr reads Claude Code's and Codex's state from the
+  screen. Don't run `herdr integration install` or use the integrations tab in
+  its settings: they write hooks into `~/.claude/settings.json` (a read-only
+  link) and `~/.codex`. Without them, a Herdr restart doesn't reopen the agent
+  sessions; use `claude --resume` or `codex resume`.
+  `herdr integration status` should say `not installed` for both.
+- **Updates** come from nixpkgs with `fullUpdate`; `herdr update` refuses to run.
+  Herdr still fetches its screen-detection rules from herdr.dev. To stop that,
+  set `update.manifest_check = false` in `herdr.nix`.
+
+To remove it, delete `herdr.nix` and its line in `users/paul/home.nix`, then
+the steps in "Every change".
 
 ## Things that stay manual
 

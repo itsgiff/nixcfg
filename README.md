@@ -41,6 +41,7 @@ User `paul` on both, with fish as the login shell.
 │   ├── ai/                       # AI clients, shared by both hosts (see modules/ai/README.md):
 │   │   ├── claude-code.nix       #   Claude Code package, user settings and plugins
 │   │   ├── mcp.nix               #   MCP servers for Claude Code (NixOS option search, Playwright browser, Craft Anything)
+│   │   ├── herdr.nix             #   Herdr, a terminal multiplexer for coding agents, and its settings
 │   │   ├── skills.nix            #   Skills from other repos, for Claude Code and Codex; checks all skills
 │   │   ├── local.nix             #   Your own standing instructions, skills, agents and slash commands, from local/; phone skill zips
 │   │   ├── skillpush.sh          #   skillpush: upload zips for phone skills and the record of uploads
@@ -84,7 +85,7 @@ User `paul` on both, with fish as the login shell.
 - **Home Manager is integrated**, not standalone. It runs as part of every system switch (`useGlobalPkgs`, `useUserPackages`). There is no `home-manager` command and no `homeConfigurations` output; rollbacks go through system generations.
 - User packages land in `/etc/profiles/per-user/paul/bin`.
 - `users/paul/home.nix` imports `hosts/<hostname>/home.nix` through the `hostname` special argument, so per-machine user settings live next to that machine's system config.
-- **AI tools:** Claude Code and the Codex CLI are installed through `modules/ai/`. Both get the same MCP servers from `modules/ai/mcp.nix`, including a browser they can drive (the Playwright MCP server from nixpkgs with its own Chromium); for Codex they're merged into its writable `~/.codex/config.toml`. To add or remove an MCP server, skill, plugin, agent or slash command, follow `modules/ai/README.md`. Account-level skills, connectors and ChatGPT plugins stay in the apps; your own phone skills (`voice`, `marten-food-check` and the `hindepoint` role skills, which go up as one bundled `hindepoint` skill) are uploaded to them from zips nixcfg builds, and a switch warns until each upload is recorded.
+- **AI tools:** Claude Code, the Codex CLI and Herdr (a terminal multiplexer for running several agents at once) are installed through `modules/ai/`. Claude Code and Codex get the same MCP servers from `modules/ai/mcp.nix`, including a browser they can drive (the Playwright MCP server from nixpkgs with its own Chromium); for Codex they're merged into its writable `~/.codex/config.toml`. To add or remove an MCP server, skill, plugin, agent or slash command, follow `modules/ai/README.md`. Account-level skills, connectors and ChatGPT plugins stay in the apps; your own phone skills (`voice`, `marten-food-check` and the `hindepoint` role skills, which go up as one bundled `hindepoint` skill) are uploaded to them from zips nixcfg builds, and a switch warns until each upload is recorded.
 - If Home Manager finds an unmanaged file where it wants to write one (for example an old `~/.ssh/config`), it renames the old file to `<name>.hm-bak` instead of failing the switch. Look for `*.hm-bak` files after a switch that takes over a new file.
 
 ## Daily use

@@ -60,7 +60,6 @@ its own track only once it has three or more items.
 
 ## Parked
 
-- Herdr (agent terminal multiplexer): back when nixpkgs and Home Manager 26.11 ship it, or several agents run at once
 - skillshare: skipped; `modules/ai` stays the only skill manager
 - agent-browser: the Playwright MCP server covers it
 - [Freefall](https://freefall.run/) (voice and desktop automation MCP): revisit when signed macOS builds, declarative packaging and stable Wayland support are available — both
