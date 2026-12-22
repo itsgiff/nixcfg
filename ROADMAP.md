@@ -42,7 +42,6 @@ its own track only once it has three or more items.
   check `codex --version` and the skill links, then the audit leftovers
   (.config/backup, gtk-3.0/settings.ini, stale GNOME extension entries) — x1
 - [Resilience] Finish the restore plan for files outside nixcfg: x1 restic to the Synology; nixinit restores SSH keys and ~/.voice — both
-- [AI] Pin a Codex newer than 0.92, which unblocks second-opinion — both
 - [Core] Check gate before push: `nix flake check` and both systems evaluate (pre-push hook or Gitea action) — both
 - [Core] Secrets: record adopt or skip for nix-secrets (evaluated Nov 24) — both
 
@@ -51,7 +50,6 @@ its own track only once it has three or more items.
 - [AI] skilldiff: read upstream skill changes after a flake update — both
 - [Core] Weekly flake update on a branch, with a summary of what changed — both
 - [Core] Orin: what it needs from nixcfg, e.g. a host module — both (becomes its own track at three items)
-- [AI] second-opinion skill (Trail of Bits), as-is: Codex reviews a diff; needs the newer Codex above — both
 - [AI] Ponytail plugin and design-md skill (drafted Nov 26, never applied) — both
 - [AI] research skill (mattpocock/skills): primary-source research saved as Markdown — both
 - [AI] Job-search skill that reuses the voice skill's career guide — both
@@ -66,3 +64,4 @@ its own track only once it has three or more items.
 - skillshare: skipped; `modules/ai` stays the only skill manager
 - agent-browser: the Playwright MCP server covers it
 - [Freefall](https://freefall.run/) (voice and desktop automation MCP): revisit when signed macOS builds, declarative packaging and stable Wayland support are available — both
+- second-opinion skill (Trail of Bits): the Codex plugin for Claude Code covers it; back if Antigravity reviews are wanted too

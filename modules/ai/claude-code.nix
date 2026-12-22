@@ -52,6 +52,11 @@
       claude-code-setup = "${inputs.claude-plugins-official}/plugins/claude-code-setup";
       claude-md-management = "${inputs.claude-plugins-official}/plugins/claude-md-management";
       superpowers = "${inputs.superpowers}";       # obra/superpowers (listed in claude-plugins-official)
+      # openai/codex-plugin-cc: /codex:review and friends, run by the Codex CLI
+      # from skills.nix. Its scripts and hooks need `node` on PATH. The review
+      # gate (Codex reviews every Claude turn) is off unless you run
+      # `/codex:setup --enable-review-gate` in a repo; leave it off.
+      codex = "${inputs.codex-plugin-cc}/plugins/codex";
       sales = "${inputs.knowledge-work-plugins}/sales";
     };
   };

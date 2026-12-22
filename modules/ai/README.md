@@ -264,8 +264,7 @@ to `~/.agents/skills`, which nixcfg doesn't own) and writes
 Claude Code denies `npx skills add`, `update` and `remove`
 (`permissions.deny` in `claude-code.nix`), and Codex refuses them through
 `~/.codex/rules/nixcfg.rules` (`rules` in `skills.nix`). `npx skills find`
-needs Node: the x1 has `nodejs`, the Mac only has `npx` through fnm. Without
-it the skill browses skills.sh instead. `aiaudit` shows any stray
+needs Node, which both machines have from Nix (`nodejs`). `aiaudit` shows any stray
 `~/.agents/.skill-lock.json`.
 
 ### Nix reference skills
@@ -345,6 +344,31 @@ commands show up when you type `/`.
 Delete its line from `plugins`. If it was the last plugin from that input,
 remove the input from `flake.nix` too. Then the steps in "Every change",
 including `nix flake lock`.
+
+### Codex from Claude Code
+
+`codex` (`openai/codex-plugin-cc`, input `codex-plugin-cc`) lets Claude Code
+hand work to the Codex CLI from `skills.nix`, with your Codex sign-in, config
+and usage limits:
+
+- `/codex:review` (or `--base main`): a read-only Codex review of your changes.
+  `/codex:adversarial-review <focus>` questions the design instead.
+- `/codex:rescue <task>`: Codex works on the task and may edit files, unless
+  you ask for read-only. Claude can also start this one by itself when it's
+  stuck (the `codex-rescue` agent).
+- `/codex:status`, `/codex:result`, `/codex:cancel`: background jobs.
+  `/codex:transfer`: continue the current session in Codex.
+- `/codex:setup`: checks Node, Codex and the sign-in. If it says you're signed
+  out, run `codex login`.
+
+It needs Node 18.18 or later as `node` on PATH: the x1 has `nodejs`
+system-wide, the Mac gets it from `hosts/macbook/home.nix`. While a `/codex:`
+command runs, it may run `node` (and, for reviews, `git`) without asking.
+
+Leave the review gate off: `/codex:setup --enable-review-gate` makes Codex
+review every Claude turn in that repo and can loop through your usage limits.
+It's off by default and stored per repo, outside nixcfg; `/codex:setup` shows
+it, and `/codex:setup --disable-review-gate` turns it off.
 
 ## Standing instructions (Claude Code and Codex)
 

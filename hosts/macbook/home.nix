@@ -8,6 +8,7 @@
   
   home.packages = with pkgs; [
     python3
+    nodejs    # `node` for the Codex plugin's hooks (modules/ai/claude-code.nix); fnm's node, if set up, wins in fish
   ];
 
   # Copy Home Manager apps (VS Code) into ~/Applications/Home Manager Apps

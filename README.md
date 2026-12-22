@@ -36,7 +36,7 @@ User `paul` on both, with fish as the login shell.
 │   │   └── icons/                # Launcher icons: clarify.png, gemini.svg, notion.png, perplexity.svg, whatsapp.svg
 │   └── macbook/
 │       ├── configuration.nix     # nix-darwin system config
-│       └── home.nix              # Mac-only Home Manager (python3)
+│       └── home.nix              # Mac-only Home Manager (python3, nodejs)
 ├── modules/
 │   ├── ai/                       # AI clients, shared by both hosts (see modules/ai/README.md):
 │   │   ├── claude-code.nix       #   Claude Code package, user settings and plugins
@@ -79,7 +79,7 @@ User `paul` on both, with fish as the login shell.
 
 ## How it fits together
 
-- **Inputs:** nixpkgs `nixos-26.11`, home-manager `release-26.11`, nix-darwin `nix-darwin-26.11`, `claude-code-nix` (Claude Code on both machines, installed by `modules/ai/claude-code.nix`), the Claude Code plugin sources `claude-plugins-official`, `knowledge-work-plugins` and `superpowers`, the skill sources `emilkowalski-skills`, `founder-skill`, `vercel-skills`, `nix-skills`, `mattpocock-skills` and `openai-skills` (plain sources, `flake = false`), `claude-desktop` (Claude Desktop on the x1), `codex-desktop` (the ChatGPT app with Codex on the x1) and `antigravity-nix` (Google Antigravity on the x1).
+- **Inputs:** nixpkgs `nixos-26.11`, home-manager `release-26.11`, nix-darwin `nix-darwin-26.11`, `claude-code-nix` (Claude Code on both machines, installed by `modules/ai/claude-code.nix`), the Claude Code plugin sources `claude-plugins-official`, `knowledge-work-plugins`, `superpowers` and `codex-plugin-cc`, the skill sources `emilkowalski-skills`, `founder-skill`, `vercel-skills`, `nix-skills`, `mattpocock-skills` and `openai-skills` (plain sources, `flake = false`), `claude-desktop` (Claude Desktop on the x1), `codex-desktop` (the ChatGPT app with Codex on the x1) and `antigravity-nix` (Google Antigravity on the x1).
 - **Outputs:** `nixosConfigurations.x1` and `darwinConfigurations.macbook`.
 - **Home Manager is integrated**, not standalone. It runs as part of every system switch (`useGlobalPkgs`, `useUserPackages`). There is no `home-manager` command and no `homeConfigurations` output; rollbacks go through system generations.
 - User packages land in `/etc/profiles/per-user/paul/bin`.

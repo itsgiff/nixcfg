@@ -34,6 +34,11 @@
       url = "github:obra/superpowers";
       flake = false;
     };
+    # OpenAI's Codex plugin for Claude Code; the plugin itself is plugins/codex
+    codex-plugin-cc = {
+      url = "github:openai/codex-plugin-cc";
+      flake = false;
+    };
 
     # Skills for Claude Code and Codex (modules/ai/skills.nix)
     emilkowalski-skills = {
