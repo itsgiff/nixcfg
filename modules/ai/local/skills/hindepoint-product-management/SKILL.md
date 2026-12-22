@@ -25,8 +25,10 @@ from discovery onward.
 
 ## Read first
 
-- The app's Notion project page and its master plan document in Drive (for
-  Project Front Door, "Development plan and acceptance tests")
+- The app's Notion project page and its master plan in Drive, with its decision
+  gates and acceptance tests
+- Any procedure the register lists for the step at hand (section 3 of
+  `hindepoint`)
 - Validation evidence recorded so far, with dates
 - Any portfolio decision about the app (Solutions owns apps from discovery on)
 
@@ -60,8 +62,7 @@ gate, and the cheapest test that answers the biggest open question.
 
 ## Outputs
 
-- Updates to the app's master plan in its Drive folder under 04 Hindepoint
-  Solutions, edited in place
+- Updates to the app's master plan in its Drive folder, edited in place
 - Validation evidence and decisions on the app's Notion task
 
 ## Gates
@@ -77,6 +78,6 @@ acceptance tests to `hindepoint-test-dev`; business case to `hindepoint-cfo`.
 
 ## Platform notes
 
-- Lead assistant: Claude leads this role; ChatGPT reviews economics and validation design. See "Who leads what" in `hindepoint`.
+- Lead assistant: see section 2 of `hindepoint`.
 - claude.ai: product-management plugin skills (`write-spec`, `roadmap-update`,
   `synthesize-research`) help with format; the gates above win.

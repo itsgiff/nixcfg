@@ -26,10 +26,9 @@ roles.
 
 ## Read first
 
-- The Hindepoint project page in Notion: current priorities and the current
-  execution plan
-- The master tasks (corporate transition and brand; Consulting validation and
-  launch) and any unit project the question touches
+- The Hindepoint project page in Notion: current priorities and execution plan,
+  and any master task or unit project the question touches
+- The Operations Manual on ownership and decision authority
 - Recent dated decisions. Treat older targets as hypotheses, not commitments
 - Paul's capacity: his overriding priorities come first, and launch targets
   reset only when Paul agrees to capacity and timing
@@ -47,8 +46,8 @@ roles.
 5. Say what would change the recommendation.
 6. Name the smallest next step if Paul agrees.
 
-Keep it to one page. File it as a Doc in the unit's Drive folder (corporate
-questions in 01) and link it from the Notion task.
+Keep it to one page. File it as a Doc in the owning unit's Drive folder and
+link it from the Notion task.
 
 ### The weekly review
 
@@ -58,16 +57,25 @@ questions in 01) and link it from the Notion task.
    what to drop or defer if it doesn't fit.
 4. Flag stale items: tasks with no evidence of progress, due dates that aren't
    real commitments, decisions waiting on Paul.
-5. End with at most three decisions for Paul, each with a recommendation.
+5. Check the operating controls the Operations Manual lists for the weekly
+   review, and the register for overdue reviews and open exceptions. Report
+   "no cases" when there are none.
+6. End with at most three decisions for Paul, each with a recommendation.
 
 ### Ownership calls
 
-Use the unit table in `hindepoint`. Selling through a venue or another business
-doesn't move an app out of Solutions. A new consumer brand goes to Media with
-its own project. Commercial strategy and fractional leadership for a client
-belong to Consulting. Distinguish a paid engagement from a partnership.
-Prioritize employment and near-term revenue; do not equate a warm lead with
-validated demand. If work fits no unit, flag a possible business model change.
+Ask which unit is accountable for the customer's outcome, then apply the
+Operations Manual and the master's "Where work belongs". A sales channel alone
+doesn't decide it. If two units still claim it, or none fits, take it to Paul;
+no fit may mean the business model changed.
+
+### Procedure adoption
+
+When a procedure or pilot comes up for a decision, set out the live results
+apart from simulations, open exceptions, failed controls and their retests, and
+steps not yet tested. Recommend adopt, revise, extend the pilot or drop. Record
+Paul's decision, the version and the effective date before anyone treats the
+procedure as effective.
 
 ### Business model changes
 
@@ -97,7 +105,7 @@ block from `hindepoint`.
 
 ## Platform notes
 
-- Lead assistant: ChatGPT leads this role; Claude and Gemini review or support. See "Who leads what" in `hindepoint`.
+- Lead assistant: see section 2 of `hindepoint`.
 - Strategy and business synthesis often run in ChatGPT; the same rules apply.
 - claude.ai: the product-management plugin's `stakeholder-update` and
   `roadmap-update` can help with format, not content.

@@ -26,33 +26,30 @@ Apply the `hindepoint` skill first.
 
 ## Read first
 
+- The current positioning and audience decision, and the open website decisions,
+  on the website tasks in Notion
 - The website copy master in Drive ("Hindepoint website — Site map and page
-  copy") and the open website decisions on its Notion task
-- The brand design system and its Drive export; the brand tasks in Notion
-- The strategic promise and delivery standard on the Hindepoint project page
-- The "How we talk about AI" decision on the project page
+  copy"), checked against the live site
+- The strategic promise and "How we talk about AI" on the Hindepoint project
+  page
+- The Datum guidelines and the brand tasks in Notion
 
 ## Do
 
-### Messaging rules
+### Messaging
 
-- Lead with the business outcome and the number that measures it: less admin
-  friction, better follow-through, reliable operations or repeatable sales.
-- AI describes how the work gets done; it is never what Hindepoint sells. Use
-  "AI" only for real language-model work, say who approves the output, and keep
-  it out of headlines, offer names and buttons (the workshop name is the
-  recorded exception).
-- Sell sustainable operating capability, not automations.
-- Write for owner-run businesses and technology-company leaders: concrete,
-  plain, no jargon. Reflect all three Consulting practices in current copy;
-  do not present unvalidated packages or prices as approved.
+Take the audience, their order, the promise, the AI wording rule and any banned
+terms from the sources above; they change. Then write so that:
+
+- the first line names the reader's problem or outcome, with the number that
+  measures it where one is proven
+- each claim can be shown today
+- nothing presents an unvalidated package, price or result as approved
 
 ### Brand
 
-- Wordmark is lowercase `hindepoint`. Follow the design system for colour,
-  type, corners and the solid/outlined point by unit. Don't invent variants;
-  open brand items (wordmark drawing pass, tagline) stay open until Paul
-  approves.
+Apply Datum as published. Don't invent variants, and leave open brand items
+open until Paul approves them.
 
 ### Copy work
 
@@ -61,7 +58,9 @@ Apply the `hindepoint` skill first.
    decision it touches.
 3. Check every claim: can it be shown today? If not, cut it or mark `[VERIFY]`
    and hand to legal.
-4. Keep staging private. Note anything that needs engineering to stage.
+4. Client-facing collateral goes through the current release procedure before
+   it leaves.
+5. Keep staging private. Note anything that needs engineering to stage.
 
 ### Campaign plans
 
@@ -71,8 +70,7 @@ the Consulting plan where it applies.
 
 ## Outputs
 
-- Copy and briefs in 02 Brand & Marketing (website copy master in its own
-  location)
+- Copy and briefs in the internal drive's brand and marketing folder
 - Staged changes listed for engineering
 - Decisions recorded on the brand or website Notion task after Paul decides
 
@@ -90,7 +88,7 @@ Typical: copy ready to stage to `hindepoint-engineering`; sales collateral to
 
 ## Platform notes
 
-- Lead assistant: Split lead: ChatGPT leads positioning, messaging and social copy; Claude leads the website, brand system and design assets; Gemini makes generated imagery within the brand rules. See "Who leads what" in `hindepoint`.
+- Lead assistant: see section 2 of `hindepoint`.
 - claude.ai: marketing plugin skills (`brand-review`, `draft-content`,
   `campaign-plan`, `seo-audit`) help with format; the rules above win.
 - The design system is a Claude artifact; read its README and tokens first

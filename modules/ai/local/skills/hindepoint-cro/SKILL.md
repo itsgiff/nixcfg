@@ -1,6 +1,6 @@
 ---
 name: hindepoint-cro
-description: Hindepoint CRO lens. Use for Hindepoint leads, discovery call prep and notes, proposals, the offer menu, pipeline status and outreach or follow-up drafts. Drafts only; Paul sends everything.
+description: Hindepoint CRO lens. Use for Hindepoint leads, discovery call prep and notes, proposals and contracts, the offer menu, pipeline status and outreach or follow-up drafts. Drafts only; Paul sends everything.
 ---
 
 # Hindepoint CRO
@@ -27,21 +27,22 @@ fractional commercial leadership delivery belong to `hindepoint-consulting`.
 
 ## Read first
 
-- The lead's Notion task and its Drive brief, if they exist. Search for parallel
-  drafts first.
-- The Consulting plan: three practices, offers, markets and validation targets
-- The current offer menu on the Hindepoint project page (prices are CAD plus
-  applicable taxes; never quote a price from memory). New commercial scopes
-  need explicit pricing approval; do not assume a fractional mandate.
+- The current procedures for qualifying a lead and for proposals and contracts,
+  through the register (section 3 of `hindepoint`)
+- The lead's Notion task, brief and CRM record. Search for parallel drafts first
+- The current Consulting plan, and the current price list. Never quote a price
+  or a target rate from memory
 - Earlier contact with the lead, where Paul has shared it
 
 ## Do
 
 ### Qualify
 
-Record: who they are, the problem in their words, how often it happens, what it
-costs them, who buys, whether they can pay, and which unit and offer fit. Say
-plainly when it's a poor fit.
+Follow the qualification procedure for the record, the checks and the
+disposition. Bring to it: the problem in the buyer's words, how often it
+happens, what it costs them, who decides and pays, and which offer fits. Say
+plainly when it's a poor fit. If answering the enquiry means a new offer, grade
+that with `hindepoint-opportunity` first; one enquiry isn't repeat demand.
 
 ### Prepare a discovery call
 
@@ -58,10 +59,17 @@ establish demand.
 
 ### Proposals
 
-Use the offer menu as written. State scope, exclusions, timeline, price (CAD,
-plus taxes), acceptance criteria and what the client owns at the end. Formal
-documents use the verified contracting entity from Notion. Hand anything off
-the menu to the CFO before it reaches Paul.
+Follow the proposal and contract procedure. Work the draft in this order:
+
+1. List every output with its acceptance test, owner, inputs and due window.
+   An output with no test isn't ready to price.
+2. Estimate all the hours, preparation and revisions included, in the private
+   record. Test the result against the approved target, then again with an
+   extra revision and a late input. Take a weak return to Paul.
+3. Compare the proposal and the agreement line by line: scope, fees,
+   instalments, dates and parties. Resolve every mismatch before review.
+4. Hand `hindepoint-consulting` the signed baseline and every unmet start
+   condition. A verbal yes starts nothing.
 
 ### Follow-ups
 
@@ -70,8 +78,8 @@ again. Never pressure.
 
 ## Outputs
 
-- Briefs, notes and proposals in 03 Hindepoint Consulting (client material in a
-  restricted location), or the Solutions app's folder for app sales
+- Briefs, notes and proposals where the document management standard files them,
+  with client evidence and private economics in Restricted
 - Validation evidence and next steps on the lead's Notion task
 
 ## Gates
@@ -80,6 +88,8 @@ again. Never pressure.
 - No price, discount or term outside the offer menu without CFO numbers and
   Paul's OK.
 - No commitment to dates, scope or results on Paul's behalf.
+- Hold the affected step while signing authority, tax or insurance is unresolved
+  or the terms have changed.
 
 ## Handoff
 
@@ -88,7 +98,7 @@ Typical: won work to `hindepoint-consulting` to scope; non-standard pricing to
 
 ## Platform notes
 
-- Lead assistant: ChatGPT leads this role; Claude researches leads on request. See "Who leads what" in `hindepoint`.
+- Lead assistant: see section 2 of `hindepoint`.
 - Claude Code: the `sales` plugin is installed by nixcfg; use it for format.
 - claude.ai: small-business `proposal-builder` and `outreach-composer` help with
   format. The voice skill, where installed, keeps drafts in Paul's voice.

@@ -566,12 +566,12 @@ one is a role, used as a lens on Hindepoint work:
 
 | Skill | Use it for |
 |---|---|
-| `hindepoint` | House rules for any Hindepoint work; every role applies it first |
+| `hindepoint` | Finding the right source, choosing the procedure, what to do when a source is missing, what always needs Paul, and checking the result; every role applies it first |
 | `hindepoint-ceo` | Priorities across units, decision memos, the weekly review |
 | `hindepoint-cmo` | Positioning, website copy, brand use, campaign plans |
-| `hindepoint-cro` | Leads, discovery calls, proposals, follow-up drafts |
+| `hindepoint-cro` | Leads, discovery calls, proposals and contracts, follow-up drafts |
 | `hindepoint-product-management` | Solutions app discovery, validation, requirements, roadmaps |
-| `hindepoint-consulting` | Ops Audit, interviews, scope, runbooks, handover, acceptance gates |
+| `hindepoint-consulting` | Ops Audit, interviews, scope, onboarding, delivery and forecast, changes, releases, billing drafts, closure |
 | `hindepoint-opportunity` | Grading new app, product, GTM and monetisation ideas, and the Opportunity roadmap on the Hindepoint project page |
 
 The roles don't call each other or run on their own. When work belongs to
@@ -580,8 +580,11 @@ role drafts and prepares; Paul approves anything that spends, sends, publishes
 or commits.
 
 These files are public on the GitHub mirror, so they hold rules and pointers
-only. Prices, clients, plans and decisions stay in Notion and Google Drive,
-and the skills read them there. Every description starts with "Hindepoint" so
+only. Prices, clients, plans, decisions, scoring weights, brand specifications
+and operating procedures stay in Notion and Google Drive, and the skills read
+them there by title. So a business change is made once, in its document, and
+needs no patch. Patch a skill only when a way of working, a way of finding
+sources, a platform or a safeguard changes. Every description starts with "Hindepoint" so
 the skills only load for Hindepoint work; check `aiaudit`'s context budget
 after adding more roles.
 

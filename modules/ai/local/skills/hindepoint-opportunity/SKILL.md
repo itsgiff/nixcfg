@@ -29,7 +29,8 @@ advises Paul; a grade never starts work.
   `hindepoint-product-management`
 - Priorities across all work and the weekly review: `hindepoint-ceo`
 - Pricing models and business cases: `hindepoint-cfo`
-- Selling a paid test: `hindepoint-cro`
+- Selling a paid test, or qualifying one client's enquiry: `hindepoint-cro`.
+  Grade here only when answering it means a new offer or initiative
 - Personal side-hustle ideas that no Hindepoint unit owns: the Ideation
   project's own skills. Don't put them on the Hindepoint roadmap.
 
@@ -54,7 +55,7 @@ writes nothing: show the line exactly as it would be saved, and where.
 ### 2. Find the original
 
 Search by name and aliases, buyer, job to be done and channel, including
-legacy names (Stacklogic, Westshore, Continu Living). Then:
+legacy names. Then:
 
 - Same opportunity already on the roadmap: this is a regrade (step 6).
 - Same offer, new channel: an experiment under that offer, not a new line.
@@ -88,30 +89,23 @@ enthusiasm and simulated buyers do not show willingness to pay for this offer.
 
 ### 5. Score and grade
 
-As the master sets it. At the time of writing (13 December 2026):
+Take the factors, weights, scale, thresholds, rule order and caps from the
+master's section as it reads today. No copy is kept here, on purpose. Then:
 
-| Factor | Weight |
-|---|---|
-| Market gap and buyer urgency | 25% |
-| Speed to payment and founder time | 20% |
-| Contribution margin | 20% |
-| Strategic fit and buyer access | 20% |
-| Repeatability | 15% |
+1. List the factors and weights you read, with the master's revision date, and
+   check that the weights add up to 100%. If they don't, stop and report it.
+2. Score each factor from dated evidence. Mark an unknown as unknown and treat
+   it as the master says; don't guess a number.
+3. Show every input and the weighted sum. Compare the unrounded sum with the
+   thresholds; round only for display.
+4. Apply the override and cap rules one at a time in the master's order. Name
+   each that fired and why.
+5. Give the confidence level by the master's definition.
 
-1 adverse evidence, 2 weak support, 3 plausible, 4 observed advantage,
-5 repeated proof; half points allowed; unknown is U, scored 3 for now. Show
-each input and the weighted sum; compare to thresholds before rounding to two
-decimals, half up (3.025 shows as 3.03). A at 4.00 or above, B from 3.20, C below 3.20. Then, in order:
-
-1. A confirmed fatal constraint: C, whatever else.
-2. Every factor unknown: B pending evidence, with the provisional 3.00 explained.
-3. C, but scoring each U at 5 would reach B: hold at B for evidence.
-4. Cap at B for any unknown, low confidence, no credible buyer commitment,
-   absent capacity, or an unresolved material risk.
-
-Confidence: low for indirect evidence, medium for direct buyer behaviour,
-high for repeated paid outcomes. Explain every override. A product's own gates
-still apply; a grade doesn't bypass them.
+If the master can't be opened, don't score or grade. Give the frame, evidence,
+economics and cheapest test, mark it "ungraded: rubric not available", and
+write nothing to the roadmap. A product's own gates still apply; a grade
+doesn't bypass them.
 
 ### 6. Place it on the roadmap
 
@@ -176,8 +170,7 @@ business case to `hindepoint-cfo`. Use the handoff block in `hindepoint`.
 
 ## Platform notes
 
-- Lead assistant: ChatGPT owns the evaluation method; Claude authors this
-  skill. Any assistant may run it. See "Who leads what" in `hindepoint`.
+- Lead assistant: see section 2 of `hindepoint`.
 - claude.ai and ChatGPT: the Notion and Google Drive connectors reach the
   master, the roadmap and the records.
 - Claude Code and Codex: Notion and Drive may not be connected. Use preview
