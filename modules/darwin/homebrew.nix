@@ -94,6 +94,7 @@
     # GUI macOS applications to install through Homebrew Cask
     casks = [
       # Add macOS apps that aren't available in nixpkgs
+      "adobe-acrobat-reader"    # Adobe's own PDF reader (updates itself). No Linux build; the x1 opens PDFs in Papers
       "alfred"
       "antigravity"
       "appcleaner"
