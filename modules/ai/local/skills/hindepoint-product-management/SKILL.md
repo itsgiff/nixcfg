@@ -29,6 +29,8 @@ from discovery onward.
   gates and acceptance tests
 - Any procedure the register lists for the step at hand (section 3 of
   `hindepoint`)
+- Before any build, repository or release: the software engineering row in
+  section 2 of `hindepoint`
 - Validation evidence recorded so far, with dates
 - Any portfolio decision about the app (Solutions owns apps from discovery on)
 

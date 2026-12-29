@@ -33,6 +33,8 @@ Apply the `hindepoint` skill first.
 - The strategic promise and "How we talk about AI" on the Hindepoint project
   page
 - The Datum guidelines and the brand tasks in Notion
+- Any procedure the register lists for the step at hand (section 3 of
+  `hindepoint`), before changing copy that another channel repeats
 
 ## Do
 
@@ -50,6 +52,18 @@ terms from the sources above; they change. Then write so that:
 
 Apply Datum as published. Don't invent variants, and leave open brand items
 open until Paul approves them.
+
+For creative work, first read the brand row in section 2 of `hindepoint`: it
+says who leads, who checks and who approves. Then sort the request:
+
+- **New concept** (identity, logo, art direction, imagery): work from a written
+  brief and record how each draft was made. It stays a draft until Paul
+  approves it.
+- **Approved artwork** (a new size, format or background): export it from the
+  approved source file. If you can't open that file, hold the job; don't
+  recreate the artwork.
+- **Production or implementation** (vector masters, export checks, the site, an
+  app or a platform setting): hand it to the lead those sources name.
 
 ### Copy work
 

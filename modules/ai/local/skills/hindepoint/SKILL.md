@@ -41,7 +41,11 @@ that apply, once per session, and again if the work runs into another day.
 | A client engagement | The above, "Engagement management — Reusable delivery kit", the signed agreement with its amendments, and the engagement's tracker |
 | Creating or editing a document, sheet or deck | "Hindepoint — Document management standard", "Hindepoint — Template index (Datum)", and the template you will copy |
 | A new idea, offer or product | The master's opportunity review, current Notion priorities and capacity (use `hindepoint-opportunity`) |
+| Software for any app or the site: code, a repository, CI/CD, hosting or a release | "Hindepoint — Standard — Software engineering and CI/CD", the corporate engineering task (is it a draft or in force, and what is allowed now), the app's master, gates and stage, and the repository's `AGENTS.md` and runbook. For a client's repository, the signed terms and the client's rules come first |
 | Website, hosting or a release | The hosting runbook, the site's Git source and the release task |
+| A public fact that appears in more than one place (name, positioning, offer, price, claim) | The register's brand and communications procedure (section 3) |
+| Brand identity, a logo, art direction or imagery | The master's creative and brand responsibility, "Hindepoint — AI assistant responsibilities", "Hindepoint — Brand guidelines (Datum)" and the brand task that owns the work |
+| Scheduling, booking or a client meeting | The master's scheduling rules: which calendar, which booking tool, and what needs approval |
 | A Solutions product | Its master plan, validation evidence and decision gates |
 | Which assistant should do it | "Hindepoint — AI assistant responsibilities", and the task's "AI lead" field |
 
